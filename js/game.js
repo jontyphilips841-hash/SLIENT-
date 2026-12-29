@@ -39,6 +39,8 @@
             this.resumeGame();
           } else if (this.state.mode === SC.GAME_MODES.COMPLETE) {
             this.startNextLevel();
+          } else if (this.state.mode === SC.GAME_MODES.FAILED) {
+            this.startGame();
           }
         }
       });
@@ -175,6 +177,14 @@
         this._updateMovingObstacles(this.state.ambientTime);
         this._updateCourier(dt);
         SC.Sensors.updateSensors(this.state, dt);
+
+        // Zero-alert finale (Level 5): any triggered sensor fails the mission
+        const activeLevel = this.getSelectedLevel();
+        if (activeLevel && activeLevel.zeroAlert && this.state.alertActive) {
+          this.state.mode = SC.GAME_MODES.FAILED;
+          this._emitHud();
+          return;
+        }
 
         const pickupResult = SC.Items.updatePickups(this.state, dt);
         if (pickupResult.pickedUp) {

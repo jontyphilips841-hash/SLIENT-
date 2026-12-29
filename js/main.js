@@ -21,6 +21,7 @@
     const levelsOverlay = document.getElementById("levelsOverlay");
     const pauseOverlay = document.getElementById("pauseOverlay");
     const completeOverlay = document.getElementById("completeOverlay");
+    const failedOverlay = document.getElementById("failedOverlay");
 
     const startBtn = document.getElementById("startBtn");
     const levelsBtn = document.getElementById("levelsBtn");
@@ -37,6 +38,8 @@
     const nextLevelBtn = document.getElementById("nextLevelBtn");
     const replayBtn = document.getElementById("replayBtn");
     const completeMenuBtn = document.getElementById("completeMenuBtn");
+    const retryFailedBtn = document.getElementById("retryFailedBtn");
+    const failedMenuBtn = document.getElementById("failedMenuBtn");
 
     const levelGrid = document.getElementById("levelGrid");
     const startLevelBadge = document.getElementById("startLevelBadge");
@@ -95,7 +98,7 @@
     };
 
     const updateUI = (state) => {
-      const { MENU, PLAYING, PAUSED, COMPLETE } = SC.GAME_MODES;
+      const { MENU, PLAYING, PAUSED, COMPLETE, FAILED } = SC.GAME_MODES;
       const { MAIN, INSTRUCTIONS, LEVELS } = SC.MENU_VIEWS;
       const selectedLevel = SC.CONFIG.LEVELS.find((l) => l.id === state.selectedLevelId)
         || SC.CONFIG.LEVELS[0];
@@ -109,8 +112,9 @@
       levelsOverlay.classList.toggle("overlay--active", state.mode === MENU && state.menuView === LEVELS);
       pauseOverlay.classList.toggle("overlay--active", state.mode === PAUSED);
       completeOverlay.classList.toggle("overlay--active", state.mode === COMPLETE);
+      failedOverlay.classList.toggle("overlay--active", state.mode === FAILED);
 
-      pauseBtn.hidden = state.mode === MENU || state.mode === COMPLETE;
+      pauseBtn.hidden = state.mode === MENU || state.mode === COMPLETE || state.mode === FAILED;
       pauseBtn.textContent = state.mode === PAUSED ? "Resume" : "Pause";
 
       statusDot.classList.toggle("is-active", state.mode === PLAYING);
@@ -243,6 +247,8 @@
     nextLevelBtn.addEventListener("click", () => game.startNextLevel());
     replayBtn.addEventListener("click", () => game.startGame());
     completeMenuBtn.addEventListener("click", () => game.returnToMenu());
+    retryFailedBtn.addEventListener("click", () => game.startGame());
+    failedMenuBtn.addEventListener("click", () => game.returnToMenu());
 
     game.init();
   }

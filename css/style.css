@@ -306,6 +306,24 @@ body {
     0 0 36px rgba(76, 212, 192, 0.12);
 }
 
+.panel--failed {
+  width: min(420px, 90%);
+  padding: 28px 26px;
+  border-color: rgba(255, 92, 106, 0.45);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.68),
+    0 0 36px rgba(255, 92, 106, 0.14);
+}
+
+.eyebrow--danger {
+  color: #ff6b78;
+}
+
+.heading--failed {
+  color: #ff6b78;
+  margin-bottom: 10px;
+}
+
 .heading--complete {
   color: var(--accent-cyan);
   margin-bottom: 8px;

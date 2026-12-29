@@ -11,7 +11,8 @@
     MENU: "MENU",
     PLAYING: "PLAYING",
     PAUSED: "PAUSED",
-    COMPLETE: "COMPLETE"
+    COMPLETE: "COMPLETE",
+    FAILED: "FAILED"
   });
 
   const MENU_VIEWS = Object.freeze({

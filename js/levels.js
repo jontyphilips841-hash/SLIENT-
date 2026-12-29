@@ -330,11 +330,97 @@
     };
   }
 
+  function buildSector05() {
+    return {
+      id: "sector-05",
+      theme: {
+        floorBase: "#0a0d14",
+        floorAlt: "#0e121c",
+        floorSeam: "rgba(180, 120, 132, 0.08)",
+        pathFill: "rgba(96, 78, 92, 0.16)",
+        pathEdge: "rgba(255, 92, 106, 0.28)",
+        wallTop: "#241d26",
+        wallFace: "#141016",
+        wallEdge: "rgba(224, 140, 150, 0.22)",
+        accent: "#ff5c6a"
+      },
+      zones: [
+        tileRect(0.3, 3.6, 2.2, 2.8, { label: "BREACH", tint: "rgba(255, 92, 106, 0.05)" }),
+        tileRect(7.4, 2.8, 4.2, 4.4, { label: "ZERO-NOISE CORE", tint: "rgba(255, 92, 106, 0.065)" }),
+        tileRect(15.8, 3.4, 2.9, 3.2, { label: "FINAL EXIT", tint: "rgba(76, 212, 192, 0.06)" })
+      ],
+      paths: [
+        tileRect(1.0, 4.6, 16.8, 0.8),
+        tileRect(2.8, 1.2, 0.7, 7.6),
+        tileRect(2.8, 1.2, 12.2, 0.7),
+        tileRect(2.8, 8.1, 12.2, 0.7),
+        tileRect(6.2, 1.2, 0.7, 7.6),
+        tileRect(12.2, 1.2, 0.7, 7.6),
+        tileRect(14.6, 1.2, 0.7, 7.6)
+      ],
+      shadows: [
+        tileRect(0.2, 0.3, 2.2, 2.2),
+        tileRect(0.2, 7.5, 2.2, 2.2),
+        tileRect(7.5, 2.9, 4.0, 4.2),
+        tileRect(16.0, 0.3, 2.7, 2.2),
+        tileRect(16.0, 7.5, 2.7, 2.2)
+      ],
+      walls: [
+        tileRect(4.4, 2.4, 0.5, 1.8),
+        tileRect(4.4, 5.8, 0.5, 1.8),
+        tileRect(7.2, 2.6, 4.6, 0.5),
+        tileRect(7.2, 6.9, 4.6, 0.5),
+        tileRect(7.2, 2.6, 0.5, 1.5),
+        tileRect(7.2, 5.9, 0.5, 1.5),
+        tileRect(11.3, 2.6, 0.5, 1.5),
+        tileRect(11.3, 5.9, 0.5, 1.5),
+        tileRect(13.6, 2.4, 0.5, 1.8),
+        tileRect(13.6, 5.8, 0.5, 1.8)
+      ],
+      obstacles: [
+        tileRect(1.0, 0.9, 0.9, 0.7, { kind: "server" }),
+        tileRect(1.0, 8.2, 0.9, 0.7, { kind: "server" }),
+        tileRect(5.2, 3.0, 0.8, 0.6, { kind: "barrier" }),
+        tileRect(5.2, 6.4, 0.8, 0.6, { kind: "barrier" }),
+        tileRect(8.2, 3.5, 0.8, 0.6, { kind: "server" }),
+        tileRect(10.0, 3.5, 0.8, 0.6, { kind: "server" }),
+        tileRect(8.2, 5.9, 0.8, 0.6, { kind: "server" }),
+        tileRect(10.0, 5.9, 0.8, 0.6, { kind: "server" }),
+        tileRect(16.4, 0.8, 1.6, 0.8, { kind: "container", tint: "#3b232a" }),
+        tileRect(16.4, 8.4, 1.6, 0.8, { kind: "container", tint: "#3b232a" })
+      ],
+      movingObstacles: [
+        Object.assign(tileRect(3.2, 4.4, 0.7, 1.0), { kind: "mover", axis: "y", range: 76, speed: 1.7, phase: 0.0 }),
+        Object.assign(tileRect(6.2, 4.4, 0.6, 0.9), { kind: "mover", axis: "y", range: 64, speed: 1.9, phase: 1.2 }),
+        Object.assign(tileRect(9.2, 1.0, 0.9, 0.6), { kind: "mover", axis: "x", range: 72, speed: 1.6, phase: 0.8 }),
+        Object.assign(tileRect(9.2, 8.2, 0.9, 0.6), { kind: "mover", axis: "x", range: 72, speed: 1.6, phase: 2.3 }),
+        Object.assign(tileRect(15.2, 4.4, 0.7, 1.0), { kind: "mover", axis: "y", range: 72, speed: 1.8, phase: 1.5 })
+      ],
+      spawn: tilePoint(1.3, 5.0),
+      deliveries: [
+        Object.assign(tilePoint(9.5, 5.0), { id: "D1", label: "CIPHER" }),
+        Object.assign(tilePoint(5.2, 1.5), { id: "D2", label: "CORE KEY" }),
+        Object.assign(tilePoint(13.2, 8.5), { id: "D3", label: "FINAL SEAL" })
+      ],
+      sensors: [
+        Object.assign(tilePoint(3.1, 1.5), { id: "S1", radius: 66, label: "MIC" }),
+        Object.assign(tilePoint(3.1, 8.5), { id: "S2", radius: 66, label: "MIC" }),
+        Object.assign(tilePoint(6.5, 5.0), { id: "S3", radius: 64, label: "MIC" }),
+        Object.assign(tilePoint(9.5, 1.6), { id: "S4", radius: 68, label: "MIC" }),
+        Object.assign(tilePoint(9.5, 8.4), { id: "S5", radius: 68, label: "MIC" }),
+        Object.assign(tilePoint(12.5, 5.0), { id: "S6", radius: 64, label: "MIC" }),
+        Object.assign(tilePoint(14.9, 2.0), { id: "S7", radius: 60, label: "MIC" })
+      ],
+      extraction: tilePoint(17.5, 5.0)
+    };
+  }
+
   const BUILDERS = {
     "sector-01": buildSector01,
     "sector-02": buildSector02,
     "sector-03": buildSector03,
-    "sector-04": buildSector04
+    "sector-04": buildSector04,
+    "sector-05": buildSector05
   };
 
   function getLevelLayout(levelId) {

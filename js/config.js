@@ -9,7 +9,7 @@
 
   SC.CONFIG = Object.freeze({
     TITLE: "Silent Courier",
-    PHASE: 15,
+    PHASE: 16,
 
     // Logical canvas resolution (scaled cleanly to device pixel ratio)
     CANVAS: Object.freeze({
@@ -85,6 +85,15 @@
         difficulty: "Ghost",
         packages: 3,
         description: "Moving security barriers and dense overlapping sound sensors."
+      }),
+      Object.freeze({
+        id: "sector-05",
+        code: "SECTOR 05",
+        name: "Final Delivery Mission",
+        difficulty: "Ghost",
+        packages: 3,
+        zeroAlert: true,
+        description: "Zero-alert finale. Trigger any sound sensor and the mission fails."
       })
     ])
   });
