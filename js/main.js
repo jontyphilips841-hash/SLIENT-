@@ -48,9 +48,10 @@
     const hudAlert = document.getElementById("hudAlert");
     const hudCarry = document.getElementById("hudCarry");
     const hudPackages = document.getElementById("hudPackages");
+    const hudProgress = document.getElementById("hudProgress");
+    const hudProgressBar = document.getElementById("hudProgressBar");
     const hudState = document.getElementById("hudState");
     const hudTime = document.getElementById("hudTime");
-    const hudFps = document.getElementById("hudFps");
     const footerHint = document.getElementById("footerHint");
     const footerCoords = document.getElementById("footerCoords");
     const completeTitle = document.getElementById("completeTitle");
@@ -127,19 +128,21 @@
         hudMode.classList.toggle("is-silent", isSilent);
         hudMode.classList.toggle("is-normal", !isSilent);
       }
+      const alertCount = state.alertCount || 0;
+      const alertSuffix = alertCount > 0 ? ` (${alertCount})` : "";
       if (state.mode === MENU) {
         hudAlert.textContent = "SENSOR: --";
         hudAlert.classList.remove("is-warning", "is-danger");
       } else if (state.alertActive) {
-        hudAlert.textContent = "SENSOR: ALERT!";
+        hudAlert.textContent = `ALERT!${alertSuffix}`;
         hudAlert.classList.remove("is-warning");
         hudAlert.classList.add("is-danger");
       } else if (state.maxAlertLevel > 0.12) {
-        hudAlert.textContent = `SENSOR: ${Math.round(state.maxAlertLevel * 100)}%`;
+        hudAlert.textContent = `SENSOR: ${Math.round(state.maxAlertLevel * 100)}%${alertSuffix}`;
         hudAlert.classList.remove("is-danger");
         hudAlert.classList.add("is-warning");
       } else {
-        hudAlert.textContent = "SENSOR: CLEAR";
+        hudAlert.textContent = `SENSOR: CLEAR${alertSuffix}`;
         hudAlert.classList.remove("is-warning", "is-danger");
       }
       if (state.mode === MENU) {
@@ -152,11 +155,15 @@
       hudCarry.classList.toggle("is-carrying", state.mode !== MENU && carried.length > 0 && !allCarried);
       hudCarry.classList.toggle("is-complete", state.mode !== MENU && allCarried);
 
+      const progressPct = state.mode === MENU ? 0 : SC.getGameProgress(state);
+      const deliveryStatus = state.mode === MENU ? "MENU" : SC.getDeliveryStatus(state);
+
       hudPackages.textContent = `PKG: ${state.collectedCount}/${totalPackages}`;
       hudPackages.classList.toggle("is-ready", allCarried);
-      hudState.textContent = `STATE: ${state.mode}`;
+      hudProgress.textContent = `${progressPct}%`;
+      hudProgressBar.style.width = `${progressPct}%`;
+      hudState.textContent = `STATUS: ${deliveryStatus}`;
       hudTime.textContent = formatTime(state.elapsedTime);
-      hudFps.textContent = state.fps > 0 ? `FPS: ${Math.round(state.fps)}` : "FPS: --";
 
       if (state.mode === COMPLETE) {
         const isLast = SC.CONFIG.LEVELS[SC.CONFIG.LEVELS.length - 1].id === selectedLevel.id;
@@ -204,7 +211,9 @@
             ? `Carrying <strong>${carriedIds}</strong> &middot; Collect remaining (${state.collectedCount}/${totalPackages})`
             : `No package carried yet &middot; Collect <strong>D1${totalPackages > 1 ? `–D${totalPackages}` : ""}</strong>`;
         footerHint.innerHTML = `${objectiveHint} &middot; <strong>Shift/C</strong> Silent`;
-        footerCoords.textContent = `POS: ${Math.round(state.courier.x)}, ${Math.round(state.courier.y)}`;
+        const col = Math.max(0, Math.floor((state.courier.x - SC.GRID.ORIGIN_X) / SC.GRID.TILE));
+        const row = Math.max(0, Math.floor((state.courier.y - SC.GRID.ORIGIN_Y) / SC.GRID.TILE));
+        footerCoords.textContent = `POS: ${Math.round(state.courier.x)}, ${Math.round(state.courier.y)} (C${col}, R${row})`;
       }
     };
 

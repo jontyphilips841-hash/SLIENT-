@@ -65,7 +65,23 @@
     };
   }
 
+  function getGameProgress(state) {
+    const total = state.world.packages ? state.world.packages.length : 0;
+    if (state.mode === GAME_MODES.COMPLETE) return 100;
+    if (total === 0) return 0;
+    return Math.round((state.collectedCount / total) * 85);
+  }
+
+  function getDeliveryStatus(state) {
+    if (state.mode === GAME_MODES.COMPLETE) return "COMPLETE";
+    if (state.extractionUnlocked) return "EXTRACT";
+    if (state.collectedCount > 0) return "IN TRANSIT";
+    return "PENDING";
+  }
+
   SC.GAME_MODES = GAME_MODES;
   SC.MENU_VIEWS = MENU_VIEWS;
   SC.createInitialState = createInitialState;
+  SC.getGameProgress = getGameProgress;
+  SC.getDeliveryStatus = getDeliveryStatus;
 })(window);

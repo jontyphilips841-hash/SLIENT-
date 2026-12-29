@@ -20,12 +20,15 @@
           <span class="hud-chip hud-chip--alert" id="hudAlert">SENSOR: CLEAR</span>
           <span class="hud-chip hud-chip--carry" id="hudCarry">CARRY: NONE</span>
           <span class="hud-chip hud-chip--pkg" id="hudPackages">PKG: 0/1</span>
+          <span class="hud-chip hud-chip--progress" id="hudProgress">0%</span>
           <span class="hud-chip" id="hudState">STATE: MENU</span>
           <span class="hud-chip" id="hudTime">00:00</span>
-          <span class="hud-chip" id="hudFps">FPS: --</span>
           <button class="hud-btn" id="pauseBtn" type="button" hidden>Pause</button>
         </div>
       </header>
+      <div class="hud-progress-track" aria-label="Mission progress">
+        <div class="hud-progress-fill" id="hudProgressBar"></div>
+      </div>
 
       <div class="canvas-stage" id="canvasStage">
         <canvas
