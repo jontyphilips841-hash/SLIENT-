@@ -44,6 +44,7 @@
 
     const statusDot = document.getElementById("statusDot");
     const hudLevel = document.getElementById("hudLevel");
+    const hudMode = document.getElementById("hudMode");
     const hudAlert = document.getElementById("hudAlert");
     const hudCarry = document.getElementById("hudCarry");
     const hudPackages = document.getElementById("hudPackages");
@@ -116,6 +117,16 @@
       statusDot.classList.toggle("is-complete", state.mode === COMPLETE);
 
       hudLevel.textContent = selectedLevel.code;
+      if (state.mode === MENU) {
+        hudMode.textContent = "MODE: --";
+        hudMode.classList.remove("is-silent", "is-normal");
+      } else {
+        const isSilent = state.courier.sneaking || state.courier.stealthToggled;
+        const noise = Math.round(state.courier.noiseLevel || 0);
+        hudMode.textContent = isSilent ? `SILENT · ${noise}%` : `NORMAL · ${noise}%`;
+        hudMode.classList.toggle("is-silent", isSilent);
+        hudMode.classList.toggle("is-normal", !isSilent);
+      }
       if (state.mode === MENU) {
         hudAlert.textContent = "SENSOR: --";
         hudAlert.classList.remove("is-warning", "is-danger");
@@ -192,7 +203,7 @@
           : carried.length > 0
             ? `Carrying <strong>${carriedIds}</strong> &middot; Collect remaining (${state.collectedCount}/${totalPackages})`
             : `No package carried yet &middot; Collect <strong>D1${totalPackages > 1 ? `–D${totalPackages}` : ""}</strong>`;
-        footerHint.innerHTML = `${objectiveHint} &middot; <strong>Shift</strong> Sneak`;
+        footerHint.innerHTML = `${objectiveHint} &middot; <strong>Shift/C</strong> Silent`;
         footerCoords.textContent = `POS: ${Math.round(state.courier.x)}, ${Math.round(state.courier.y)}`;
       }
     };

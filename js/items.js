@@ -24,10 +24,7 @@
   }
 
   function circlesCollide(a, b) {
-    const dx = a.x - b.x;
-    const dy = a.y - b.y;
-    const sumR = a.radius + b.radius;
-    return dx * dx + dy * dy <= sumR * sumR;
+    return SC.Collision.circlesOverlap(a, b);
   }
 
   function updatePickups(state, dt) {

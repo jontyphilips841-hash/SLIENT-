@@ -24,6 +24,12 @@
           }
         },
         onTogglePause: () => this.togglePause(),
+        onToggleStealth: () => {
+          if (this.state.mode === SC.GAME_MODES.PLAYING) {
+            this.state.courier.stealthToggled = !this.state.courier.stealthToggled;
+            this._emitHud();
+          }
+        },
         onConfirm: () => {
           if (this.state.mode === SC.GAME_MODES.MENU) {
             if (this.state.menuView !== SC.MENU_VIEWS.INSTRUCTIONS) {

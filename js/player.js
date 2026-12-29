@@ -20,37 +20,11 @@
   }
 
   function pointInRect(x, y, rect) {
-    return x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h;
+    return SC.Collision.pointInRect(x, y, rect);
   }
 
   function resolveCircleRectCollisions(circle, rects) {
-    if (!rects) return;
-    for (const rect of rects) {
-      const closestX = Math.max(rect.x, Math.min(circle.x, rect.x + rect.w));
-      const closestY = Math.max(rect.y, Math.min(circle.y, rect.y + rect.h));
-      const dx = circle.x - closestX;
-      const dy = circle.y - closestY;
-      const distSq = dx * dx + dy * dy;
-
-      if (distSq >= circle.radius * circle.radius) continue;
-
-      if (distSq > 0.0001) {
-        const dist = Math.sqrt(distSq);
-        const overlap = circle.radius - dist;
-        circle.x += (dx / dist) * overlap;
-        circle.y += (dy / dist) * overlap;
-      } else {
-        const left = circle.x - rect.x;
-        const right = rect.x + rect.w - circle.x;
-        const top = circle.y - rect.y;
-        const bottom = rect.y + rect.h - circle.y;
-        const min = Math.min(left, right, top, bottom);
-        if (min === left) circle.x = rect.x - circle.radius;
-        else if (min === right) circle.x = rect.x + rect.w + circle.radius;
-        else if (min === top) circle.y = rect.y - circle.radius;
-        else circle.y = rect.y + rect.h + circle.radius;
-      }
-    }
+    return SC.Collision.resolveCircleRects(circle, rects);
   }
 
   function createPlayer(spawn, config) {
@@ -64,8 +38,10 @@
       targetFacing: 0,
       radius: config.PLAYER.RADIUS,
       sneaking: false,
+      stealthToggled: false,
       moving: false,
       inShadow: false,
+      noiseLevel: 0, // 0..100 acoustic output
       crouch: 0, // Smooth 0..1 transition into sneak posture
       stridePhase: 0,
       stepDist: 0,
@@ -81,7 +57,7 @@
     const P = config.PLAYER;
     const move = input.getMovementVector();
     const hasInput = move.x !== 0 || move.y !== 0;
-    const sneaking = input.isSneaking();
+    const sneaking = input.isSneaking() || Boolean(player.stealthToggled);
     const maxSpeed = sneaking ? P.SNEAK_SPEED : P.WALK_SPEED;
 
     const targetVx = hasInput ? move.x * maxSpeed : 0;
@@ -103,23 +79,18 @@
     const prevY = player.y;
     const solidsWalls = world.walls;
     const solidsObstacles = world.obstacles;
+    const col = SC.Collision;
 
     player.x += player.vx * dt;
-    resolveCircleRectCollisions(player, solidsWalls);
-    resolveCircleRectCollisions(player, solidsObstacles);
+    const hitWallX = col.resolveCircleRects(player, solidsWalls);
+    const hitObsX = col.resolveCircleRects(player, solidsObstacles);
 
     player.y += player.vy * dt;
-    resolveCircleRectCollisions(player, solidsWalls);
-    resolveCircleRectCollisions(player, solidsObstacles);
+    const hitWallY = col.resolveCircleRects(player, solidsWalls);
+    const hitObsY = col.resolveCircleRects(player, solidsObstacles);
 
-    const { ORIGIN_X, ORIGIN_Y, COLS, ROWS, TILE } = SC.GRID;
-    const minX = ORIGIN_X + player.radius;
-    const maxX = ORIGIN_X + COLS * TILE - player.radius;
-    const minY = ORIGIN_Y + player.radius;
-    const maxY = ORIGIN_Y + ROWS * TILE - player.radius;
-
-    player.x = Math.min(Math.max(player.x, minX), maxX);
-    player.y = Math.min(Math.max(player.y, minY), maxY);
+    const hitBound = col.clampToPlayableBounds(player, SC.GRID);
+    player.colliding = hitWallX || hitObsX || hitWallY || hitObsY || hitBound;
 
     // Measure actual displacement so pushing into a wall stops stride/noise cleanly
     const actualDx = player.x - prevX;
@@ -189,12 +160,19 @@
     // Smoothly trail each carried delivery parcel near the courier sprite
     updateCarriedPackages(player, dt);
 
-    // Smooth dynamic stealth noise radius
+    // Smooth dynamic stealth noise radius & 0..100 noise meter
     const speedRatio = Math.min(player.speed / P.WALK_SPEED, 1);
-    const baseNoise = sneaking ? 20 : 22;
-    const motionNoise = sneaking ? 10 : 34;
+    const baseNoise = sneaking ? 18 : 22;
+    const motionNoise = sneaking ? 8 : 38;
     const targetNoise = baseNoise + speedRatio * motionNoise;
     player.noiseRadius += (targetNoise - player.noiseRadius) * damp(10, dt);
+
+    const targetNoisePct = player.moving
+      ? sneaking
+        ? (player.inShadow ? 10 : 20)
+        : Math.round(45 + speedRatio * 55)
+      : 0;
+    player.noiseLevel += (targetNoisePct - player.noiseLevel) * damp(9, dt);
   }
 
   function updateCarriedPackages(player, dt) {

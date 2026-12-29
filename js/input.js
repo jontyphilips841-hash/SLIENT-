@@ -48,6 +48,8 @@
           this.handlers.onEscape();
         } else if ((code === "Escape" || code === "KeyP") && this.handlers.onTogglePause) {
           this.handlers.onTogglePause();
+        } else if (code === "KeyC" && this.handlers.onToggleStealth) {
+          this.handlers.onToggleStealth();
         } else if (code === "Enter" && this.handlers.onConfirm) {
           this.handlers.onConfirm();
         }
