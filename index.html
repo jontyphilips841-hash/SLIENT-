@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silent Courier</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="viewport" aria-label="Silent Courier game viewport">
+    <div class="game-shell">
+      <header class="hud-bar" id="hudBar" aria-live="polite">
+        <div class="hud-brand">
+          <span class="hud-dot" id="statusDot"></span>
+          <span class="hud-title">SILENT COURIER</span>
+        </div>
+        <div class="hud-metrics">
+          <span class="hud-chip" id="hudState">STATE: MENU</span>
+          <span class="hud-chip" id="hudTime">00:00</span>
+          <span class="hud-chip" id="hudFps">FPS: --</span>
+          <button class="hud-btn" id="pauseBtn" type="button" hidden>Pause</button>
+        </div>
+      </header>
+
+      <div class="canvas-stage" id="canvasStage">
+        <canvas
+          id="gameCanvas"
+          width="960"
+          height="540"
+          aria-label="Silent Courier 2D game canvas"
+        >
+          Your browser does not support HTML5 Canvas.
+        </canvas>
+
+        <!-- Menu Overlay -->
+        <section class="overlay overlay--active" id="menuOverlay" aria-label="Main Menu">
+          <div class="panel">
+            <p class="eyebrow">PHASE 01 &middot; SETUP &amp; INITIALIZATION</p>
+            <h1 class="title">SILENT<br /><span>COURIER</span></h1>
+            <p class="subtitle">
+              Canvas initialized, game loop ready. Move silently through the shadows.
+            </p>
+            <button class="btn-primary" id="startBtn" type="button">
+              Initialize Mission
+            </button>
+            <div class="controls-hint">
+              <span><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move</span>
+              <span><kbd>Shift</kbd> Sneak</span>
+              <span><kbd>P</kbd> / <kbd>Esc</kbd> Pause</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pause Overlay -->
+        <section class="overlay" id="pauseOverlay" aria-label="Game Paused">
+          <div class="panel panel--compact">
+            <p class="eyebrow">SIGNAL HELD</p>
+            <h2 class="heading">PAUSED</h2>
+            <div class="btn-row">
+              <button class="btn-primary" id="resumeBtn" type="button">Resume</button>
+              <button class="btn-secondary" id="menuBtn" type="button">Menu</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="status-footer">
+        <span id="footerHint">Press <strong>Enter</strong> or click <strong>Initialize Mission</strong> to enter the arena.</span>
+        <span id="footerCoords">POS: --, --</span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Ordered scripts so the game works both over HTTP and directly via file:// -->
+  <script src="js/config.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
