@@ -84,6 +84,7 @@
         this.state.world.obstacles = layout.obstacles;
         this.state.world.deliveries = layout.deliveries;
         this.state.world.packages = SC.Items.createPackages(layout.deliveries);
+        this.state.world.sensors = SC.Sensors.createSensors(layout.sensors);
         this.state.world.extraction = layout.extraction;
         this.state.world.spawn = layout.spawn;
         this.state.courier.x = layout.spawn.x;
@@ -163,6 +164,7 @@
       if (this.state.mode === SC.GAME_MODES.PLAYING) {
         this.state.elapsedTime += dt;
         this._updateCourier(dt);
+        SC.Sensors.updateSensors(this.state, dt);
 
         const pickupResult = SC.Items.updatePickups(this.state, dt);
         if (pickupResult.pickedUp) {

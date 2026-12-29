@@ -44,6 +44,7 @@
 
     const statusDot = document.getElementById("statusDot");
     const hudLevel = document.getElementById("hudLevel");
+    const hudAlert = document.getElementById("hudAlert");
     const hudCarry = document.getElementById("hudCarry");
     const hudPackages = document.getElementById("hudPackages");
     const hudState = document.getElementById("hudState");
@@ -55,6 +56,7 @@
     const completeSubtitle = document.getElementById("completeSubtitle");
     const completeTime = document.getElementById("completeTime");
     const completePackages = document.getElementById("completePackages");
+    const completeAlerts = document.getElementById("completeAlerts");
 
     if (!canvas) {
       console.error("Silent Courier: #gameCanvas element not found.");
@@ -115,6 +117,21 @@
 
       hudLevel.textContent = selectedLevel.code;
       if (state.mode === MENU) {
+        hudAlert.textContent = "SENSOR: --";
+        hudAlert.classList.remove("is-warning", "is-danger");
+      } else if (state.alertActive) {
+        hudAlert.textContent = "SENSOR: ALERT!";
+        hudAlert.classList.remove("is-warning");
+        hudAlert.classList.add("is-danger");
+      } else if (state.maxAlertLevel > 0.12) {
+        hudAlert.textContent = `SENSOR: ${Math.round(state.maxAlertLevel * 100)}%`;
+        hudAlert.classList.remove("is-danger");
+        hudAlert.classList.add("is-warning");
+      } else {
+        hudAlert.textContent = "SENSOR: CLEAR";
+        hudAlert.classList.remove("is-warning", "is-danger");
+      }
+      if (state.mode === MENU) {
         hudCarry.textContent = "CARRY: --";
       } else if (carried.length === 0) {
         hudCarry.textContent = "CARRY: NONE";
@@ -136,6 +153,7 @@
         completeSubtitle.textContent = `${selectedLevel.name} package delivery secured.`;
         completeTime.textContent = formatTime(state.elapsedTime);
         completePackages.textContent = `${state.collectedCount}/${totalPackages}`;
+        completeAlerts.textContent = String(state.alertCount || 0);
         nextLevelBtn.textContent = isLast ? "Play Again" : "Next Sector";
       }
 

@@ -97,6 +97,10 @@
       deliveries: [
         Object.assign(tilePoint(9.9, 5.0), { id: "D1", label: "RELAY NODE" })
       ],
+      sensors: [
+        Object.assign(tilePoint(5.2, 4.9), { id: "S1", radius: 74, label: "MIC" }),
+        Object.assign(tilePoint(13.8, 2.0), { id: "S2", radius: 72, label: "MIC" })
+      ],
       extraction: tilePoint(17.4, 1.5)
     };
   }
@@ -158,6 +162,11 @@
         Object.assign(tilePoint(7.6, 1.7), { id: "D1", label: "NORTH DROP" }),
         Object.assign(tilePoint(11.6, 8.2), { id: "D2", label: "SOUTH DROP" })
       ],
+      sensors: [
+        Object.assign(tilePoint(4.8, 5.0), { id: "S1", radius: 76, label: "MIC" }),
+        Object.assign(tilePoint(9.8, 5.0), { id: "S2", radius: 72, label: "MIC" }),
+        Object.assign(tilePoint(14.2, 7.6), { id: "S3", radius: 68, label: "MIC" })
+      ],
       extraction: tilePoint(17.7, 5.0)
     };
   }
@@ -216,6 +225,12 @@
         Object.assign(tilePoint(5.6, 1.6), { id: "D1", label: "CRATE BAY" }),
         Object.assign(tilePoint(10.2, 5.0), { id: "D2", label: "VAULT CORE" }),
         Object.assign(tilePoint(14.3, 8.5), { id: "D3", label: "PIER DROP" })
+      ],
+      sensors: [
+        Object.assign(tilePoint(1.4, 4.6), { id: "S1", radius: 72, label: "MIC" }),
+        Object.assign(tilePoint(7.2, 8.2), { id: "S2", radius: 78, label: "MIC" }),
+        Object.assign(tilePoint(12.6, 2.0), { id: "S3", radius: 76, label: "MIC" }),
+        Object.assign(tilePoint(12.8, 6.4), { id: "S4", radius: 68, label: "MIC" })
       ],
       extraction: tilePoint(17.5, 1.6)
     };
@@ -283,6 +298,12 @@
         Object.assign(tilePoint(9.5, 1.6), { id: "D1", label: "NORTH WING" }),
         Object.assign(tilePoint(5.6, 8.4), { id: "D2", label: "SOUTH DECK" }),
         Object.assign(tilePoint(13.4, 8.4), { id: "D3", label: "VAULT LOCK" })
+      ],
+      sensors: [
+        Object.assign(tilePoint(5.6, 1.6), { id: "S1", radius: 76, label: "MIC" }),
+        Object.assign(tilePoint(5.6, 5.0), { id: "S2", radius: 74, label: "MIC" }),
+        Object.assign(tilePoint(13.4, 1.6), { id: "S3", radius: 76, label: "MIC" }),
+        Object.assign(tilePoint(13.4, 5.0), { id: "S4", radius: 74, label: "MIC" })
       ],
       extraction: tilePoint(17.5, 5.0)
     };

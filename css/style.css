@@ -117,6 +117,22 @@ body {
   border-radius: 4px;
 }
 
+.hud-chip--alert {
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.hud-chip--alert.is-warning {
+  color: var(--accent-amber);
+  border-color: rgba(245, 185, 66, 0.55);
+  background: rgba(245, 185, 66, 0.12);
+}
+
+.hud-chip--alert.is-danger {
+  color: #ff6b78;
+  border-color: rgba(255, 92, 106, 0.65);
+  background: rgba(255, 92, 106, 0.16);
+}
+
 .hud-chip--carry {
   transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
@@ -263,7 +279,7 @@ body {
 
 .stats-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 22px;
 }

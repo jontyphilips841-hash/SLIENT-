@@ -210,7 +210,11 @@
     for (const fx of effects) {
       const progress = 1 - fx.life;
       const radius = 14 + progress * 34;
-      const color = fx.kind === "extract" ? "76, 212, 192" : "245, 185, 66";
+      const color = fx.kind === "extract"
+        ? "76, 212, 192"
+        : fx.kind === "alert"
+          ? "255, 92, 106"
+          : "245, 185, 66";
 
       ctx.strokeStyle = `rgba(${color}, ${(fx.life * 0.85).toFixed(3)})`;
       ctx.lineWidth = 2;

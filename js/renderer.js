@@ -37,6 +37,7 @@
       this._drawZones(ctx, layout);
       this._drawPaths(ctx, layout);
       this._drawShadows(ctx, layout);
+      SC.Sensors.drawSensors(ctx, state.world.sensors, state.ambientTime);
 
       this._drawSpawnPad(ctx, layout.spawn, layout.theme.accent);
       this._drawExtractionPad(
@@ -64,9 +65,11 @@
         this._drawMenuWatermark(ctx, state);
       } else {
         SC.Player.drawFootsteps(ctx, state.courier);
+        SC.Sensors.drawNoiseRipples(ctx, state.noiseRipples);
         SC.Player.drawCarriedPackages(ctx, state.courier, state.ambientTime);
         SC.Player.drawPlayer(ctx, state.courier, state.ambientTime, this.config);
         SC.Items.drawEffects(ctx, state.effects);
+        SC.Sensors.drawAlertOverlay(ctx, state, this.width, this.height);
         this._drawHudStrip(ctx, state, layout);
       }
 
@@ -490,6 +493,13 @@
       ctx.strokeRect(272, ly - 4, 8, 8);
       ctx.fillStyle = "rgba(155, 182, 209, 0.65)";
       ctx.fillText("WALL / COVER", 285, ly);
+
+      ctx.fillStyle = "rgba(224, 108, 117, 0.85)";
+      ctx.beginPath();
+      ctx.arc(384, ly, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "rgba(155, 182, 209, 0.65)";
+      ctx.fillText("SENSOR ZONE", 394, ly);
 
       // Bottom-right per-package carry checklist
       const pkgs = state.world.packages || [];

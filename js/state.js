@@ -38,6 +38,13 @@
       collectedCount: 0,
       extractionUnlocked: false,
       lockedHintTimer: 0,
+      alertActive: false,
+      maxAlertLevel: 0,
+      alertCount: 0,
+      alertBannerText: "",
+      alertBannerTimer: 0,
+      noiseRipples: [],
+      noiseRippleTimer: 0,
       effects: [],
 
       // Courier spawned at the active sector's entry pad
@@ -50,6 +57,7 @@
         obstacles: layout.obstacles,
         deliveries: layout.deliveries,
         packages: SC.Items.createPackages(layout.deliveries),
+        sensors: SC.Sensors.createSensors(layout.sensors),
         extraction: layout.extraction,
         spawn: layout.spawn,
         guards: [] // Reserved for future phases
