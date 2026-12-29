@@ -9,7 +9,7 @@
 
   SC.CONFIG = Object.freeze({
     TITLE: "Silent Courier",
-    PHASE: 2,
+    PHASE: 3,
 
     // Logical canvas resolution (scaled cleanly to device pixel ratio)
     CANVAS: Object.freeze({

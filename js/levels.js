@@ -1,0 +1,305 @@
+/**
+ * Silent Courier - Phase 3 Environment & Level Layouts
+ * Defines single-screen 2D top-down environments on a 19x10 tile grid (48px tiles).
+ * Each sector contains floors, paths, shadow cover, walls, obstacles, spawn,
+ * delivery drop locations, and an extraction pad.
+ */
+(function (root) {
+  "use strict";
+
+  const SC = (root.SilentCourier = root.SilentCourier || {});
+
+  const GRID = Object.freeze({
+    ORIGIN_X: 24,
+    ORIGIN_Y: 30,
+    COLS: 19,
+    ROWS: 10,
+    TILE: 48
+  });
+
+  function tileRect(col, row, w, h, extra) {
+    return Object.assign(
+      {
+        x: GRID.ORIGIN_X + col * GRID.TILE,
+        y: GRID.ORIGIN_Y + row * GRID.TILE,
+        w: w * GRID.TILE,
+        h: h * GRID.TILE
+      },
+      extra || {}
+    );
+  }
+
+  function tilePoint(col, row) {
+    return {
+      x: GRID.ORIGIN_X + col * GRID.TILE,
+      y: GRID.ORIGIN_Y + row * GRID.TILE
+    };
+  }
+
+  function buildSector01() {
+    return {
+      id: "sector-01",
+      theme: {
+        floorBase: "#101824",
+        floorAlt: "#131d2b",
+        floorSeam: "rgba(120, 156, 192, 0.09)",
+        pathFill: "rgba(74, 108, 140, 0.22)",
+        pathEdge: "rgba(122, 168, 208, 0.28)",
+        wallTop: "#1f2b3b",
+        wallFace: "#141d29",
+        wallEdge: "rgba(148, 184, 218, 0.22)",
+        accent: "#4cd4c0"
+      },
+      zones: [
+        tileRect(6, 2, 7, 6, { label: "RELAY COURT", tint: "rgba(76, 212, 192, 0.045)" }),
+        tileRect(15, 0, 4, 3, { label: "HELIPAD", tint: "rgba(76, 212, 192, 0.06)" })
+      ],
+      paths: [
+        tileRect(1, 7.6, 4.6, 0.8),
+        tileRect(4.8, 1.6, 0.8, 6.8),
+        tileRect(4.8, 1.6, 11.2, 0.8),
+        tileRect(15.2, 1.1, 0.8, 1.3),
+        tileRect(4.8, 4.6, 9.6, 0.8),
+        tileRect(13.6, 4.6, 0.8, 3.8),
+        tileRect(13.6, 7.6, 4.2, 0.8),
+        tileRect(17.0, 2.0, 0.8, 6.4)
+      ],
+      shadows: [
+        tileRect(0, 0, 4, 1.4),
+        tileRect(0, 2, 1.1, 3.5),
+        tileRect(8, 0, 5, 1.1),
+        tileRect(10.5, 8.8, 3, 1.2)
+      ],
+      walls: [
+        // Upper-left rooftop parapet block
+        tileRect(2, 2, 2, 0.6),
+        tileRect(2, 2, 0.6, 2.2),
+        // Central-north relay divider (with doorway gap)
+        tileRect(7, 2.2, 2.2, 0.5),
+        tileRect(10.6, 2.2, 2.2, 0.5),
+        // Central-south relay divider
+        tileRect(7, 7.3, 2.2, 0.5),
+        tileRect(10.6, 7.3, 2.2, 0.5),
+        // Lower-left shelter L-wall
+        tileRect(2.6, 5.8, 1.6, 0.5),
+        // Right flank partition
+        tileRect(15.2, 3.8, 0.5, 2.4)
+      ],
+      obstacles: [
+        tileRect(0.6, 0.6, 1.1, 0.8, { kind: "vent" }),
+        tileRect(6.2, 3.4, 0.9, 0.9, { kind: "crate" }),
+        tileRect(12.2, 5.8, 0.9, 0.9, { kind: "crate" }),
+        tileRect(9.2, 0.7, 1.4, 0.7, { kind: "server" }),
+        tileRect(11.1, 8.4, 1.3, 0.8, { kind: "vent" }),
+        tileRect(16.6, 6.6, 1.2, 0.8, { kind: "barrier" })
+      ],
+      spawn: tilePoint(1.5, 8.1),
+      deliveries: [
+        Object.assign(tilePoint(9.9, 5.0), { id: "D1", label: "RELAY NODE" })
+      ],
+      extraction: tilePoint(17.4, 1.5)
+    };
+  }
+
+  function buildSector02() {
+    return {
+      id: "sector-02",
+      theme: {
+        floorBase: "#14161e",
+        floorAlt: "#181b25",
+        floorSeam: "rgba(182, 162, 134, 0.08)",
+        pathFill: "rgba(138, 114, 82, 0.16)",
+        pathEdge: "rgba(245, 185, 66, 0.24)",
+        wallTop: "#28262e",
+        wallFace: "#1a1820",
+        wallEdge: "rgba(220, 195, 160, 0.18)",
+        accent: "#f5b942"
+      },
+      zones: [
+        tileRect(5.2, 0.3, 4.6, 2.4, { label: "NORTH STALL", tint: "rgba(245, 185, 66, 0.05)" }),
+        tileRect(9.2, 7.3, 4.6, 2.4, { label: "SOUTH ALLEY", tint: "rgba(245, 185, 66, 0.05)" })
+      ],
+      paths: [
+        tileRect(1.0, 4.6, 16.8, 0.8),
+        tileRect(4.4, 1.6, 0.8, 3.8),
+        tileRect(4.4, 1.6, 3.4, 0.8),
+        tileRect(8.4, 1.6, 0.8, 3.8),
+        tileRect(9.4, 4.6, 0.8, 4.0),
+        tileRect(9.4, 7.8, 4.4, 0.8),
+        tileRect(13.8, 4.6, 0.8, 4.0)
+      ],
+      shadows: [
+        tileRect(0, 0, 3.8, 1.6),
+        tileRect(0, 8.2, 4.5, 1.8),
+        tileRect(14.5, 0, 4.5, 2.0),
+        tileRect(5.4, 5.6, 3.2, 1.4)
+      ],
+      walls: [
+        // Staggered market building blocks
+        tileRect(2.6, 2.2, 1.3, 1.8),
+        tileRect(2.6, 6.0, 1.3, 1.8),
+        tileRect(6.0, 3.1, 1.8, 0.6),
+        tileRect(6.0, 6.3, 1.8, 0.6),
+        tileRect(10.8, 2.2, 2.2, 1.6),
+        tileRect(15.2, 2.2, 1.4, 1.8),
+        tileRect(15.2, 6.0, 1.4, 1.8)
+      ],
+      obstacles: [
+        tileRect(5.6, 0.6, 1.1, 0.7, { kind: "stall" }),
+        tileRect(9.8, 0.6, 1.0, 0.8, { kind: "crate" }),
+        tileRect(5.0, 7.6, 1.4, 0.7, { kind: "stall" }),
+        tileRect(7.4, 8.2, 0.9, 0.9, { kind: "crate" }),
+        tileRect(12.2, 5.9, 1.1, 0.7, { kind: "barrier" }),
+        tileRect(13.3, 1.1, 1.0, 0.8, { kind: "stall" }),
+        tileRect(1.0, 1.0, 0.9, 0.8, { kind: "crate" })
+      ],
+      spawn: tilePoint(1.3, 5.0),
+      deliveries: [
+        Object.assign(tilePoint(7.6, 1.7), { id: "D1", label: "NORTH DROP" }),
+        Object.assign(tilePoint(11.6, 8.2), { id: "D2", label: "SOUTH DROP" })
+      ],
+      extraction: tilePoint(17.7, 5.0)
+    };
+  }
+
+  function buildSector03() {
+    return {
+      id: "sector-03",
+      theme: {
+        floorBase: "#0c141c",
+        floorAlt: "#101a24",
+        floorSeam: "rgba(110, 148, 178, 0.1)",
+        pathFill: "rgba(68, 98, 122, 0.2)",
+        pathEdge: "rgba(240, 140, 85, 0.26)",
+        wallTop: "#202b36",
+        wallFace: "#141c24",
+        wallEdge: "rgba(160, 188, 210, 0.2)",
+        accent: "#f08c55"
+      },
+      zones: [
+        tileRect(15.6, 0.2, 3.2, 2.4, { label: "DOCK GATE", tint: "rgba(76, 212, 192, 0.055)" }),
+        tileRect(9.0, 3.6, 3.2, 2.8, { label: "VAULT BAY", tint: "rgba(240, 140, 85, 0.05)" })
+      ],
+      paths: [
+        tileRect(1.0, 8.1, 14.0, 0.8),
+        tileRect(1.0, 1.2, 0.8, 7.7),
+        tileRect(1.0, 1.2, 16.8, 0.8),
+        tileRect(6.9, 1.2, 0.8, 7.7),
+        tileRect(6.9, 4.6, 6.2, 0.8),
+        tileRect(12.3, 1.2, 0.8, 7.7)
+      ],
+      shadows: [
+        tileRect(0, 3.5, 1.0, 3.2),
+        tileRect(2.8, 2.4, 3.2, 1.2),
+        tileRect(13.4, 3.2, 2.4, 2.6),
+        tileRect(16.0, 7.0, 3.0, 3.0)
+      ],
+      walls: [
+        // Concrete dock bulkheads
+        tileRect(4.2, 0.0, 0.5, 2.2),
+        tileRect(8.4, 2.6, 0.5, 1.6),
+        tileRect(8.4, 5.8, 0.5, 1.6),
+        tileRect(11.4, 2.6, 0.5, 1.6),
+        tileRect(11.4, 5.8, 0.5, 1.6),
+        tileRect(15.4, 3.0, 0.5, 3.4)
+      ],
+      obstacles: [
+        tileRect(2.4, 2.7, 2.8, 1.1, { kind: "container", tint: "#234048" }),
+        tileRect(2.4, 5.4, 2.8, 1.1, { kind: "container", tint: "#4a3029" }),
+        tileRect(5.2, 6.8, 0.9, 0.8, { kind: "crate" }),
+        tileRect(13.5, 2.8, 1.1, 2.4, { kind: "container", tint: "#2c3645" }),
+        tileRect(16.5, 4.1, 2.0, 1.1, { kind: "container", tint: "#4a3029" }),
+        tileRect(16.6, 6.8, 1.6, 1.1, { kind: "container", tint: "#234048" })
+      ],
+      spawn: tilePoint(1.4, 8.5),
+      deliveries: [
+        Object.assign(tilePoint(5.6, 1.6), { id: "D1", label: "CRATE BAY" }),
+        Object.assign(tilePoint(10.2, 5.0), { id: "D2", label: "VAULT CORE" }),
+        Object.assign(tilePoint(14.3, 8.5), { id: "D3", label: "PIER DROP" })
+      ],
+      extraction: tilePoint(17.5, 1.6)
+    };
+  }
+
+  function buildSector04() {
+    return {
+      id: "sector-04",
+      theme: {
+        floorBase: "#0b0f17",
+        floorAlt: "#0f1420",
+        floorSeam: "rgba(130, 146, 178, 0.08)",
+        pathFill: "rgba(88, 98, 126, 0.16)",
+        pathEdge: "rgba(224, 108, 117, 0.24)",
+        wallTop: "#1f2433",
+        wallFace: "#131722",
+        wallEdge: "rgba(170, 180, 210, 0.2)",
+        accent: "#e06c75"
+      },
+      zones: [
+        tileRect(7.4, 3.0, 4.2, 4.0, { label: "BLACKOUT CORE", tint: "rgba(224, 108, 117, 0.05)" }),
+        tileRect(15.6, 3.2, 3.0, 3.6, { label: "AIRLOCK", tint: "rgba(76, 212, 192, 0.05)" })
+      ],
+      paths: [
+        tileRect(1.0, 1.2, 14.0, 0.8),
+        tileRect(1.0, 8.0, 14.0, 0.8),
+        tileRect(1.0, 1.2, 0.8, 7.6),
+        tileRect(5.2, 1.2, 0.8, 7.6),
+        tileRect(13.0, 1.2, 0.8, 7.6),
+        tileRect(1.0, 4.6, 16.8, 0.8)
+      ],
+      shadows: [
+        tileRect(2.4, 2.5, 2.2, 1.6),
+        tileRect(2.4, 5.9, 2.2, 1.6),
+        tileRect(7.5, 3.1, 4.0, 3.8),
+        tileRect(14.5, 0, 4.5, 2.2),
+        tileRect(14.5, 7.8, 4.5, 2.2)
+      ],
+      walls: [
+        // Symmetrical central vault room with East/West doorways
+        tileRect(7.2, 2.8, 4.6, 0.5),
+        tileRect(7.2, 6.7, 4.6, 0.5),
+        tileRect(7.2, 2.8, 0.5, 1.3),
+        tileRect(7.2, 5.9, 0.5, 1.3),
+        tileRect(11.3, 2.8, 0.5, 1.3),
+        tileRect(11.3, 5.9, 0.5, 1.3),
+        // Outer security wing dividers
+        tileRect(3.2, 2.4, 0.5, 1.6),
+        tileRect(3.2, 6.0, 0.5, 1.6),
+        tileRect(14.8, 2.2, 0.5, 1.8),
+        tileRect(14.8, 6.0, 0.5, 1.8)
+      ],
+      obstacles: [
+        tileRect(8.2, 3.8, 0.8, 0.6, { kind: "server" }),
+        tileRect(10.0, 3.8, 0.8, 0.6, { kind: "server" }),
+        tileRect(8.2, 5.6, 0.8, 0.6, { kind: "server" }),
+        tileRect(10.0, 5.6, 0.8, 0.6, { kind: "server" }),
+        tileRect(4.0, 3.0, 0.8, 0.9, { kind: "barrier" }),
+        tileRect(4.0, 6.1, 0.8, 0.9, { kind: "barrier" }),
+        tileRect(16.0, 0.8, 1.8, 0.8, { kind: "server" }),
+        tileRect(16.0, 8.4, 1.8, 0.8, { kind: "server" })
+      ],
+      spawn: tilePoint(1.4, 1.6),
+      deliveries: [
+        Object.assign(tilePoint(9.5, 1.6), { id: "D1", label: "NORTH WING" }),
+        Object.assign(tilePoint(5.6, 8.4), { id: "D2", label: "SOUTH DECK" }),
+        Object.assign(tilePoint(13.4, 8.4), { id: "D3", label: "VAULT LOCK" })
+      ],
+      extraction: tilePoint(17.5, 5.0)
+    };
+  }
+
+  const BUILDERS = {
+    "sector-01": buildSector01,
+    "sector-02": buildSector02,
+    "sector-03": buildSector03,
+    "sector-04": buildSector04
+  };
+
+  function getLevelLayout(levelId) {
+    const build = BUILDERS[levelId] || BUILDERS["sector-01"];
+    return build();
+  }
+
+  SC.GRID = GRID;
+  SC.getLevelLayout = getLevelLayout;
+})(window);

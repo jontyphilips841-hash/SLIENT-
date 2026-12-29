@@ -1,6 +1,6 @@
 /**
- * Silent Courier - Phase 1 Game State
- * Defines legal game modes and holds runtime session state.
+ * Silent Courier - Phase 3 Game State
+ * Defines legal game modes, menu views, and loads the selected sector environment.
  */
 (function (root) {
   "use strict";
@@ -20,37 +20,41 @@
   });
 
   function createInitialState(config, selectedLevelId) {
-    const startX = config.CANVAS.WIDTH * 0.5;
-    const startY = config.CANVAS.HEIGHT * 0.5;
     const defaultLevelId = config.LEVELS[0].id;
+    const levelId = selectedLevelId || defaultLevelId;
+    const layout = SC.getLevelLayout(levelId);
 
     return {
       mode: GAME_MODES.MENU,
       menuView: MENU_VIEWS.MAIN,
-      selectedLevelId: selectedLevelId || defaultLevelId,
+      selectedLevelId: levelId,
       elapsedTime: 0, // Active gameplay time in seconds
-      ambientTime: 0, // Continuous visual time (for menu radar pulse)
+      ambientTime: 0, // Continuous visual time (for menu radar pulse & markers)
       frameCount: 0,
       fps: 0,
 
-      // Placeholder courier entity for Phase 1 verification
+      // Courier spawned at the active sector's entry pad
       courier: {
-        x: startX,
-        y: startY,
+        x: layout.spawn.x,
+        y: layout.spawn.y,
         vx: 0,
         vy: 0,
-        facing: -Math.PI / 2,
+        facing: 0,
         radius: config.PLAYER.RADIUS,
         sneaking: false,
         moving: false,
         trail: []
       },
 
-      // Reserved containers for future phases
+      // Loaded single-screen environment data
       world: {
-        obstacles: [],
-        guards: [],
-        objectives: []
+        layout,
+        walls: layout.walls,
+        obstacles: layout.obstacles,
+        deliveries: layout.deliveries,
+        extraction: layout.extraction,
+        spawn: layout.spawn,
+        guards: [] // Reserved for future phases
       }
     };
   }

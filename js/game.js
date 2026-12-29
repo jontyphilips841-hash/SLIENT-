@@ -75,6 +75,18 @@
       const exists = this.config.LEVELS.some((l) => l.id === levelId);
       if (!exists) return;
       this.state.selectedLevelId = levelId;
+      // Swap live preview layout when selecting sectors from the menu
+      if (this.state.mode === SC.GAME_MODES.MENU) {
+        const layout = SC.getLevelLayout(levelId);
+        this.state.world.layout = layout;
+        this.state.world.walls = layout.walls;
+        this.state.world.obstacles = layout.obstacles;
+        this.state.world.deliveries = layout.deliveries;
+        this.state.world.extraction = layout.extraction;
+        this.state.world.spawn = layout.spawn;
+        this.state.courier.x = layout.spawn.x;
+        this.state.courier.y = layout.spawn.y;
+      }
       this._emitHud();
     }
 
@@ -176,11 +188,16 @@
       courier.x += courier.vx * dt;
       courier.y += courier.vy * dt;
 
-      // Keep courier inside arena bounds
-      const minX = this.config.CANVAS.PADDING + courier.radius;
-      const maxX = this.config.CANVAS.WIDTH - this.config.CANVAS.PADDING - courier.radius;
-      const minY = this.config.CANVAS.PADDING + courier.radius;
-      const maxY = this.config.CANVAS.HEIGHT - this.config.CANVAS.PADDING - courier.radius;
+      // Resolve collisions against solid walls and obstacles
+      this._resolveCircleRectCollisions(courier, this.state.world.walls);
+      this._resolveCircleRectCollisions(courier, this.state.world.obstacles);
+
+      // Keep courier inside the 19x10 environment grid bounds
+      const { ORIGIN_X, ORIGIN_Y, COLS, ROWS, TILE } = SC.GRID;
+      const minX = ORIGIN_X + courier.radius;
+      const maxX = ORIGIN_X + COLS * TILE - courier.radius;
+      const minY = ORIGIN_Y + courier.radius;
+      const maxY = ORIGIN_Y + ROWS * TILE - courier.radius;
 
       courier.x = Math.min(Math.max(courier.x, minX), maxX);
       courier.y = Math.min(Math.max(courier.y, minY), maxY);
@@ -196,6 +213,37 @@
       } else if (!courier.moving && courier.trail.length > 0 && this._trailAccum >= 0.05) {
         this._trailAccum = 0;
         courier.trail.shift();
+      }
+    }
+
+    _resolveCircleRectCollisions(circle, rects) {
+      if (!rects) return;
+      for (const rect of rects) {
+        const closestX = Math.max(rect.x, Math.min(circle.x, rect.x + rect.w));
+        const closestY = Math.max(rect.y, Math.min(circle.y, rect.y + rect.h));
+        const dx = circle.x - closestX;
+        const dy = circle.y - closestY;
+        const distSq = dx * dx + dy * dy;
+
+        if (distSq >= circle.radius * circle.radius) continue;
+
+        if (distSq > 0.0001) {
+          const dist = Math.sqrt(distSq);
+          const overlap = circle.radius - dist;
+          circle.x += (dx / dist) * overlap;
+          circle.y += (dy / dist) * overlap;
+        } else {
+          // Fallback if circle center ended up inside a rect
+          const left = circle.x - rect.x;
+          const right = rect.x + rect.w - circle.x;
+          const top = circle.y - rect.y;
+          const bottom = rect.y + rect.h - circle.y;
+          const min = Math.min(left, right, top, bottom);
+          if (min === left) circle.x = rect.x - circle.radius;
+          else if (min === right) circle.x = rect.x + rect.w + circle.radius;
+          else if (min === top) circle.y = rect.y - circle.radius;
+          else circle.y = rect.y + rect.h + circle.radius;
+        }
       }
     }
 
