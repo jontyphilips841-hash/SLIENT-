@@ -37,6 +37,7 @@
       this._drawZones(ctx, layout);
       this._drawPaths(ctx, layout);
       this._drawShadows(ctx, layout);
+      this._drawTrainingHints(ctx, layout);
       SC.Sensors.drawSensors(ctx, state.world.sensors, state.ambientTime);
 
       this._drawSpawnPad(ctx, layout.spawn, layout.theme.accent);
@@ -159,6 +160,25 @@
       for (const s of layout.shadows || []) {
         ctx.fillStyle = "rgba(2, 5, 10, 0.44)";
         ctx.fillRect(s.x, s.y, s.w, s.h);
+      }
+      ctx.restore();
+    }
+
+    _drawTrainingHints(ctx, layout) {
+      if (!layout.hints || !layout.hints.length) return;
+
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (const h of layout.hints) {
+        ctx.font = '700 9px "Cascadia Code", Consolas, monospace';
+        ctx.fillStyle = "rgba(230, 238, 247, 0.58)";
+        ctx.fillText(h.text, h.x, h.y);
+        if (h.sub) {
+          ctx.font = '600 8px "Cascadia Code", Consolas, monospace';
+          ctx.fillStyle = "rgba(76, 212, 192, 0.45)";
+          ctx.fillText(h.sub, h.x, h.y + 11);
+        }
       }
       ctx.restore();
     }

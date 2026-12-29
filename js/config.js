@@ -9,7 +9,7 @@
 
   SC.CONFIG = Object.freeze({
     TITLE: "Silent Courier",
-    PHASE: 11,
+    PHASE: 12,
 
     // Logical canvas resolution (scaled cleanly to device pixel ratio)
     CANVAS: Object.freeze({
@@ -57,10 +57,10 @@
       Object.freeze({
         id: "sector-01",
         code: "SECTOR 01",
-        name: "Rooftop Relay",
+        name: "Training Facility",
         difficulty: "Easy",
         packages: 1,
-        description: "Wide sightlines and low patrol density for silent entry."
+        description: "Guided course covering movement, pickup, stealth, and extraction."
       }),
       Object.freeze({
         id: "sector-02",

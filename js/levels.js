@@ -51,57 +51,52 @@
         accent: "#4cd4c0"
       },
       zones: [
-        tileRect(6, 2, 7, 6, { label: "RELAY COURT", tint: "rgba(76, 212, 192, 0.045)" }),
-        tileRect(15, 0, 4, 3, { label: "HELIPAD", tint: "rgba(76, 212, 192, 0.06)" })
+        tileRect(0.4, 3.0, 3.6, 4.0, { label: "01 · MOVE", tint: "rgba(76, 212, 192, 0.045)" }),
+        tileRect(4.6, 3.0, 3.8, 4.0, { label: "02 · COLLECT", tint: "rgba(245, 185, 66, 0.045)" }),
+        tileRect(9.2, 2.0, 5.4, 6.0, { label: "03 · STEALTH", tint: "rgba(224, 108, 117, 0.045)" }),
+        tileRect(15.2, 3.0, 3.4, 4.0, { label: "04 · EXTRACT", tint: "rgba(76, 212, 192, 0.06)" })
       ],
       paths: [
-        tileRect(1, 7.6, 4.6, 0.8),
-        tileRect(4.8, 1.6, 0.8, 6.8),
-        tileRect(4.8, 1.6, 11.2, 0.8),
-        tileRect(15.2, 1.1, 0.8, 1.3),
-        tileRect(4.8, 4.6, 9.6, 0.8),
-        tileRect(13.6, 4.6, 0.8, 3.8),
-        tileRect(13.6, 7.6, 4.2, 0.8),
-        tileRect(17.0, 2.0, 0.8, 6.4)
+        tileRect(1.0, 4.6, 16.8, 0.8),
+        tileRect(9.6, 2.4, 4.6, 0.8),
+        tileRect(9.6, 6.8, 4.6, 0.8),
+        tileRect(9.6, 2.4, 0.8, 5.2),
+        tileRect(13.4, 2.4, 0.8, 5.2)
       ],
       shadows: [
-        tileRect(0, 0, 4, 1.4),
-        tileRect(0, 2, 1.1, 3.5),
-        tileRect(8, 0, 5, 1.1),
-        tileRect(10.5, 8.8, 3, 1.2)
+        tileRect(9.2, 0.3, 5.4, 1.4),
+        tileRect(9.2, 8.3, 5.4, 1.4)
+      ],
+      hints: [
+        Object.assign(tilePoint(2.2, 3.9), { text: "WASD / ARROWS", sub: "MOVE" }),
+        Object.assign(tilePoint(6.5, 3.9), { text: "PICK UP D1", sub: "OBJECT" }),
+        Object.assign(tilePoint(11.9, 1.2), { text: "HOLD SHIFT / PRESS C", sub: "MOVE SILENTLY" }),
+        Object.assign(tilePoint(16.9, 3.9), { text: "REACH EXIT", sub: "DELIVER" })
       ],
       walls: [
-        // Upper-left rooftop parapet block
-        tileRect(2, 2, 2, 0.6),
-        tileRect(2, 2, 0.6, 2.2),
-        // Central-north relay divider (with doorway gap)
-        tileRect(7, 2.2, 2.2, 0.5),
-        tileRect(10.6, 2.2, 2.2, 0.5),
-        // Central-south relay divider
-        tileRect(7, 7.3, 2.2, 0.5),
-        tileRect(10.6, 7.3, 2.2, 0.5),
-        // Lower-left shelter L-wall
-        tileRect(2.6, 5.8, 1.6, 0.5),
-        // Right flank partition
-        tileRect(15.2, 3.8, 0.5, 2.4)
+        // Simple divider guiding player from start to pickup bay
+        tileRect(4.1, 1.0, 0.5, 2.2),
+        tileRect(4.1, 6.8, 0.5, 2.2),
+        // Simple stealth bay framing walls
+        tileRect(8.8, 0.8, 0.5, 2.2),
+        tileRect(8.8, 7.0, 0.5, 2.2),
+        tileRect(14.8, 1.0, 0.5, 2.2),
+        tileRect(14.8, 6.8, 0.5, 2.2)
       ],
       obstacles: [
-        tileRect(0.6, 0.6, 1.1, 0.8, { kind: "vent" }),
-        tileRect(6.2, 3.4, 0.9, 0.9, { kind: "crate" }),
-        tileRect(12.2, 5.8, 0.9, 0.9, { kind: "crate" }),
-        tileRect(9.2, 0.7, 1.4, 0.7, { kind: "server" }),
-        tileRect(11.1, 8.4, 1.3, 0.8, { kind: "vent" }),
-        tileRect(16.6, 6.6, 1.2, 0.8, { kind: "barrier" })
+        tileRect(6.0, 1.2, 1.0, 0.8, { kind: "crate" }),
+        tileRect(6.0, 8.0, 1.0, 0.8, { kind: "crate" }),
+        tileRect(11.4, 7.9, 1.0, 0.7, { kind: "barrier" })
       ],
-      spawn: tilePoint(1.5, 8.1),
+      spawn: tilePoint(1.6, 5.0),
       deliveries: [
-        Object.assign(tilePoint(9.9, 5.0), { id: "D1", label: "RELAY NODE" })
+        Object.assign(tilePoint(6.5, 5.0), { id: "D1", label: "TRAINING PARCEL" })
       ],
       sensors: [
-        Object.assign(tilePoint(5.2, 4.9), { id: "S1", radius: 74, label: "MIC" }),
-        Object.assign(tilePoint(13.8, 2.0), { id: "S2", radius: 72, label: "MIC" })
+        Object.assign(tilePoint(11.9, 5.0), { id: "S1", radius: 78, label: "MIC" }),
+        Object.assign(tilePoint(11.9, 2.4), { id: "S2", radius: 60, label: "MIC" })
       ],
-      extraction: tilePoint(17.4, 1.5)
+      extraction: tilePoint(17.3, 5.0)
     };
   }
 

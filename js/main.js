@@ -205,11 +205,13 @@
           `Delivery complete in <strong>${formatTime(state.elapsedTime)}</strong> &middot; Press <strong>Enter</strong> for next sector.`;
         footerCoords.textContent = "EXIT: SECURED";
       } else {
-        const objectiveHint = state.extractionUnlocked
-          ? `Carrying <strong>${carriedIds}</strong> &middot; <strong>EXIT OPEN!</strong> Reach <strong>EX</strong>`
-          : carried.length > 0
-            ? `Carrying <strong>${carriedIds}</strong> &middot; Collect remaining (${state.collectedCount}/${totalPackages})`
-            : `No package carried yet &middot; Collect <strong>D1${totalPackages > 1 ? `–D${totalPackages}` : ""}</strong>`;
+        const objectiveHint = selectedLevel.id === "sector-01" && !state.extractionUnlocked
+          ? "<strong>TRAINING:</strong> Use <strong>WASD</strong> to grab <strong>D1</strong>, then hold <strong>Shift/C</strong> past <strong>S1</strong>"
+          : state.extractionUnlocked
+            ? `Carrying <strong>${carriedIds}</strong> &middot; <strong>EXIT OPEN!</strong> Reach <strong>EX</strong>`
+            : carried.length > 0
+              ? `Carrying <strong>${carriedIds}</strong> &middot; Collect remaining (${state.collectedCount}/${totalPackages})`
+              : `No package carried yet &middot; Collect <strong>D1${totalPackages > 1 ? `–D${totalPackages}` : ""}</strong>`;
         footerHint.innerHTML = `${objectiveHint} &middot; <strong>Shift/C</strong> Silent`;
         const col = Math.max(0, Math.floor((state.courier.x - SC.GRID.ORIGIN_X) / SC.GRID.TILE));
         const row = Math.max(0, Math.floor((state.courier.y - SC.GRID.ORIGIN_Y) / SC.GRID.TILE));
