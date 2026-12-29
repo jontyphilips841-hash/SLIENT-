@@ -104,65 +104,76 @@
     return {
       id: "sector-02",
       theme: {
-        floorBase: "#14161e",
-        floorAlt: "#181b25",
-        floorSeam: "rgba(182, 162, 134, 0.08)",
-        pathFill: "rgba(138, 114, 82, 0.16)",
-        pathEdge: "rgba(245, 185, 66, 0.24)",
-        wallTop: "#28262e",
-        wallFace: "#1a1820",
-        wallEdge: "rgba(220, 195, 160, 0.18)",
+        floorBase: "#11151f",
+        floorAlt: "#151a26",
+        floorSeam: "rgba(150, 168, 198, 0.09)",
+        pathFill: "rgba(96, 118, 148, 0.18)",
+        pathEdge: "rgba(245, 185, 66, 0.28)",
+        wallTop: "#242b38",
+        wallFace: "#161b24",
+        wallEdge: "rgba(176, 196, 224, 0.22)",
         accent: "#f5b942"
       },
       zones: [
-        tileRect(5.2, 0.3, 4.6, 2.4, { label: "NORTH STALL", tint: "rgba(245, 185, 66, 0.05)" }),
-        tileRect(9.2, 7.3, 4.6, 2.4, { label: "SOUTH ALLEY", tint: "rgba(245, 185, 66, 0.05)" })
+        tileRect(0.3, 3.6, 2.2, 2.8, { label: "ENTRY", tint: "rgba(76, 212, 192, 0.045)" }),
+        tileRect(5.2, 0.3, 3.4, 2.2, { label: "NORTH ALCOVE", tint: "rgba(245, 185, 66, 0.055)" }),
+        tileRect(10.2, 7.5, 3.4, 2.2, { label: "SOUTH ALCOVE", tint: "rgba(245, 185, 66, 0.055)" }),
+        tileRect(15.6, 3.4, 3.0, 3.2, { label: "AIRLOCK", tint: "rgba(76, 212, 192, 0.055)" })
       ],
       paths: [
+        // Narrow central security spine
         tileRect(1.0, 4.6, 16.8, 0.8),
-        tileRect(4.4, 1.6, 0.8, 3.8),
-        tileRect(4.4, 1.6, 3.4, 0.8),
-        tileRect(8.4, 1.6, 0.8, 3.8),
-        tileRect(9.4, 4.6, 0.8, 4.0),
-        tileRect(9.4, 7.8, 4.4, 0.8),
-        tileRect(13.8, 4.6, 0.8, 4.0)
+        // North bypass & alcove link
+        tileRect(3.2, 1.4, 0.7, 3.6),
+        tileRect(3.2, 1.4, 5.2, 0.7),
+        tileRect(7.8, 1.4, 0.7, 3.6),
+        // South bypass & alcove link
+        tileRect(9.2, 5.0, 0.7, 3.6),
+        tileRect(9.2, 7.9, 5.2, 0.7),
+        tileRect(13.8, 5.0, 0.7, 3.6)
       ],
       shadows: [
-        tileRect(0, 0, 3.8, 1.6),
-        tileRect(0, 8.2, 4.5, 1.8),
-        tileRect(14.5, 0, 4.5, 2.0),
-        tileRect(5.4, 5.6, 3.2, 1.4)
+        tileRect(0.2, 0.3, 2.4, 2.2),
+        tileRect(0.2, 7.5, 2.4, 2.2),
+        tileRect(10.4, 0.3, 3.6, 1.8),
+        tileRect(4.8, 7.8, 3.4, 1.9)
       ],
       walls: [
-        // Staggered market building blocks
-        tileRect(2.6, 2.2, 1.3, 1.8),
-        tileRect(2.6, 6.0, 1.3, 1.8),
-        tileRect(6.0, 3.1, 1.8, 0.6),
-        tileRect(6.0, 6.3, 1.8, 0.6),
-        tileRect(10.8, 2.2, 2.2, 1.6),
-        tileRect(15.2, 2.2, 1.4, 1.8),
-        tileRect(15.2, 6.0, 1.4, 1.8)
+        // Upper & lower narrowing corridor walls
+        tileRect(2.2, 2.7, 0.5, 1.4),
+        tileRect(2.2, 5.9, 0.5, 1.4),
+        tileRect(4.4, 2.7, 2.8, 0.6),
+        tileRect(4.4, 6.4, 3.8, 0.6),
+        tileRect(8.8, 2.7, 4.8, 0.6),
+        tileRect(10.6, 6.4, 2.6, 0.6),
+        tileRect(14.8, 2.0, 0.5, 2.1),
+        tileRect(14.8, 5.9, 0.5, 2.1)
       ],
       obstacles: [
-        tileRect(5.6, 0.6, 1.1, 0.7, { kind: "stall" }),
-        tileRect(9.8, 0.6, 1.0, 0.8, { kind: "crate" }),
-        tileRect(5.0, 7.6, 1.4, 0.7, { kind: "stall" }),
-        tileRect(7.4, 8.2, 0.9, 0.9, { kind: "crate" }),
-        tileRect(12.2, 5.9, 1.1, 0.7, { kind: "barrier" }),
-        tileRect(13.3, 1.1, 1.0, 0.8, { kind: "stall" }),
-        tileRect(1.0, 1.0, 0.9, 0.8, { kind: "crate" })
+        tileRect(1.0, 0.9, 0.9, 0.7, { kind: "server" }),
+        tileRect(1.0, 8.2, 0.9, 0.7, { kind: "crate" }),
+        tileRect(4.9, 3.8, 0.8, 0.6, { kind: "barrier" }),
+        tileRect(6.2, 5.6, 0.8, 0.6, { kind: "barrier" }),
+        tileRect(9.6, 0.8, 1.2, 0.7, { kind: "server" }),
+        tileRect(11.6, 3.8, 0.9, 0.6, { kind: "barrier" }),
+        tileRect(5.2, 8.0, 1.1, 0.8, { kind: "crate" }),
+        tileRect(7.4, 8.2, 0.9, 0.7, { kind: "server" }),
+        tileRect(16.2, 0.8, 1.4, 0.8, { kind: "server" }),
+        tileRect(16.2, 8.4, 1.4, 0.8, { kind: "crate" })
       ],
       spawn: tilePoint(1.3, 5.0),
       deliveries: [
-        Object.assign(tilePoint(7.6, 1.7), { id: "D1", label: "NORTH DROP" }),
-        Object.assign(tilePoint(11.6, 8.2), { id: "D2", label: "SOUTH DROP" })
+        Object.assign(tilePoint(6.8, 1.4), { id: "D1", label: "KEYCARD" }),
+        Object.assign(tilePoint(11.9, 8.6), { id: "D2", label: "DATA DRIVE" })
       ],
       sensors: [
-        Object.assign(tilePoint(4.8, 5.0), { id: "S1", radius: 76, label: "MIC" }),
-        Object.assign(tilePoint(9.8, 5.0), { id: "S2", radius: 72, label: "MIC" }),
-        Object.assign(tilePoint(14.2, 7.6), { id: "S3", radius: 68, label: "MIC" })
+        Object.assign(tilePoint(3.6, 5.0), { id: "S1", radius: 66, label: "MIC" }),
+        Object.assign(tilePoint(4.8, 1.8), { id: "S2", radius: 62, label: "MIC" }),
+        Object.assign(tilePoint(8.6, 5.0), { id: "S3", radius: 68, label: "MIC" }),
+        Object.assign(tilePoint(11.8, 5.0), { id: "S4", radius: 66, label: "MIC" }),
+        Object.assign(tilePoint(13.8, 7.6), { id: "S5", radius: 62, label: "MIC" })
       ],
-      extraction: tilePoint(17.7, 5.0)
+      extraction: tilePoint(17.6, 5.0)
     };
   }
 
