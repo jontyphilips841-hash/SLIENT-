@@ -20,6 +20,7 @@
     const instructionsOverlay = document.getElementById("instructionsOverlay");
     const levelsOverlay = document.getElementById("levelsOverlay");
     const pauseOverlay = document.getElementById("pauseOverlay");
+    const completeOverlay = document.getElementById("completeOverlay");
 
     const startBtn = document.getElementById("startBtn");
     const levelsBtn = document.getElementById("levelsBtn");
@@ -33,6 +34,9 @@
     const resumeBtn = document.getElementById("resumeBtn");
     const menuBtn = document.getElementById("menuBtn");
     const pauseBtn = document.getElementById("pauseBtn");
+    const nextLevelBtn = document.getElementById("nextLevelBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const completeMenuBtn = document.getElementById("completeMenuBtn");
 
     const levelGrid = document.getElementById("levelGrid");
     const startLevelBadge = document.getElementById("startLevelBadge");
@@ -40,11 +44,16 @@
 
     const statusDot = document.getElementById("statusDot");
     const hudLevel = document.getElementById("hudLevel");
+    const hudPackages = document.getElementById("hudPackages");
     const hudState = document.getElementById("hudState");
     const hudTime = document.getElementById("hudTime");
     const hudFps = document.getElementById("hudFps");
     const footerHint = document.getElementById("footerHint");
     const footerCoords = document.getElementById("footerCoords");
+    const completeTitle = document.getElementById("completeTitle");
+    const completeSubtitle = document.getElementById("completeSubtitle");
+    const completeTime = document.getElementById("completeTime");
+    const completePackages = document.getElementById("completePackages");
 
     if (!canvas) {
       console.error("Silent Courier: #gameCanvas element not found.");
@@ -81,26 +90,40 @@
     };
 
     const updateUI = (state) => {
-      const { MENU, PLAYING, PAUSED } = SC.GAME_MODES;
+      const { MENU, PLAYING, PAUSED, COMPLETE } = SC.GAME_MODES;
       const { MAIN, INSTRUCTIONS, LEVELS } = SC.MENU_VIEWS;
       const selectedLevel = SC.CONFIG.LEVELS.find((l) => l.id === state.selectedLevelId)
         || SC.CONFIG.LEVELS[0];
+      const totalPackages = state.world.packages.length;
 
       menuOverlay.classList.toggle("overlay--active", state.mode === MENU && state.menuView === MAIN);
       instructionsOverlay.classList.toggle("overlay--active", state.mode === MENU && state.menuView === INSTRUCTIONS);
       levelsOverlay.classList.toggle("overlay--active", state.mode === MENU && state.menuView === LEVELS);
       pauseOverlay.classList.toggle("overlay--active", state.mode === PAUSED);
+      completeOverlay.classList.toggle("overlay--active", state.mode === COMPLETE);
 
-      pauseBtn.hidden = state.mode === MENU;
+      pauseBtn.hidden = state.mode === MENU || state.mode === COMPLETE;
       pauseBtn.textContent = state.mode === PAUSED ? "Resume" : "Pause";
 
       statusDot.classList.toggle("is-active", state.mode === PLAYING);
       statusDot.classList.toggle("is-paused", state.mode === PAUSED);
+      statusDot.classList.toggle("is-complete", state.mode === COMPLETE);
 
       hudLevel.textContent = selectedLevel.code;
+      hudPackages.textContent = `PKG: ${state.collectedCount}/${totalPackages}`;
+      hudPackages.classList.toggle("is-ready", totalPackages > 0 && state.collectedCount >= totalPackages);
       hudState.textContent = `STATE: ${state.mode}`;
       hudTime.textContent = formatTime(state.elapsedTime);
       hudFps.textContent = state.fps > 0 ? `FPS: ${Math.round(state.fps)}` : "FPS: --";
+
+      if (state.mode === COMPLETE) {
+        const isLast = SC.CONFIG.LEVELS[SC.CONFIG.LEVELS.length - 1].id === selectedLevel.id;
+        completeTitle.textContent = `${selectedLevel.code} CLEARED`;
+        completeSubtitle.textContent = `${selectedLevel.name} package delivery secured.`;
+        completeTime.textContent = formatTime(state.elapsedTime);
+        completePackages.textContent = `${state.collectedCount}/${totalPackages}`;
+        nextLevelBtn.textContent = isLast ? "Play Again" : "Next Sector";
+      }
 
       startLevelBadge.textContent = selectedLevel.code;
       selectedLevelLabel.textContent = selectedLevel.name;
@@ -127,14 +150,15 @@
         footerHint.innerHTML =
           "Press <strong>P</strong>, <strong>Esc</strong>, or <strong>Enter</strong> to resume.";
         footerCoords.textContent = `POS: ${Math.round(state.courier.x)}, ${Math.round(state.courier.y)}`;
-      } else {
-        const posture = state.courier.inShadow
-          ? "IN SHADOW"
-          : state.courier.sneaking
-            ? "SNEAKING"
-            : "MOVING";
+      } else if (state.mode === COMPLETE) {
         footerHint.innerHTML =
-          `<strong>WASD/Arrows</strong> Move &middot; <strong>Shift</strong> Sneak &middot; <strong>P/Esc</strong> Pause &middot; <strong>${posture}</strong>`;
+          `Delivery complete in <strong>${formatTime(state.elapsedTime)}</strong> &middot; Press <strong>Enter</strong> for next sector.`;
+        footerCoords.textContent = "EXIT: SECURED";
+      } else {
+        const objectiveHint = state.extractionUnlocked
+          ? "<strong>EXIT OPEN!</strong> Reach <strong>EX</strong> to extract"
+          : `Collect package (${state.collectedCount}/${totalPackages}) before reaching <strong>EX</strong>`;
+        footerHint.innerHTML = `${objectiveHint} &middot; <strong>Shift</strong> Sneak`;
         footerCoords.textContent = `POS: ${Math.round(state.courier.x)}, ${Math.round(state.courier.y)}`;
       }
     };
@@ -160,6 +184,9 @@
     resumeBtn.addEventListener("click", () => game.resumeGame());
     menuBtn.addEventListener("click", () => game.returnToMenu());
     pauseBtn.addEventListener("click", () => game.togglePause());
+    nextLevelBtn.addEventListener("click", () => game.startNextLevel());
+    replayBtn.addEventListener("click", () => game.startGame());
+    completeMenuBtn.addEventListener("click", () => game.returnToMenu());
 
     game.init();
   }

@@ -71,6 +71,7 @@
       stepDist: 0,
       nextFoot: 1, // Alternates left (-1) and right (1)
       footsteps: [], // Subtle fading boot prints
+      carryingCount: 0,
       noiseRadius: 18
     };
   }
@@ -315,13 +316,15 @@
     ctx.fillRect(-4.2, -5.2, 7.8, 10.4);
     ctx.strokeRect(-4.2, -5.2, 7.8, 10.4);
 
-    // Satchel strap buckle & glowing courier LED
+    // Satchel strap buckle & glowing courier LED (brightens when carrying a parcel)
+    const carrying = player.carryingCount > 0;
+    const ledColor = carrying ? "#ffd166" : accent;
     ctx.fillStyle = "#171d26";
     ctx.fillRect(-1.5, -5.2, 2.2, 10.4);
-    ctx.shadowColor = accent;
-    ctx.shadowBlur = 7;
-    ctx.fillStyle = accent;
-    ctx.fillRect(-2.6, -1.5, 2.8, 3);
+    ctx.shadowColor = ledColor;
+    ctx.shadowBlur = carrying ? 12 : 7;
+    ctx.fillStyle = ledColor;
+    ctx.fillRect(carrying ? -3.1 : -2.6, carrying ? -2.1 : -1.5, carrying ? 3.8 : 2.8, carrying ? 4.2 : 3);
     ctx.shadowBlur = 0;
     ctx.restore();
 

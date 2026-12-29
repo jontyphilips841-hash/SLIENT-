@@ -10,7 +10,8 @@
   const GAME_MODES = Object.freeze({
     MENU: "MENU",
     PLAYING: "PLAYING",
-    PAUSED: "PAUSED"
+    PAUSED: "PAUSED",
+    COMPLETE: "COMPLETE"
   });
 
   const MENU_VIEWS = Object.freeze({
@@ -33,6 +34,12 @@
       frameCount: 0,
       fps: 0,
 
+      // Delivery objective state
+      collectedCount: 0,
+      extractionUnlocked: false,
+      lockedHintTimer: 0,
+      effects: [],
+
       // Courier spawned at the active sector's entry pad
       courier: SC.Player.createPlayer(layout.spawn, config),
 
@@ -42,6 +49,7 @@
         walls: layout.walls,
         obstacles: layout.obstacles,
         deliveries: layout.deliveries,
+        packages: SC.Items.createPackages(layout.deliveries),
         extraction: layout.extraction,
         spawn: layout.spawn,
         guards: [] // Reserved for future phases

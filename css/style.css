@@ -117,6 +117,17 @@ body {
   border-radius: 4px;
 }
 
+.hud-chip--pkg.is-ready {
+  color: var(--accent-cyan);
+  border-color: rgba(76, 212, 192, 0.5);
+  background: rgba(76, 212, 192, 0.1);
+}
+
+.hud-dot.is-complete {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 12px rgba(76, 212, 192, 0.9);
+}
+
 .hud-btn {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -218,6 +229,51 @@ body {
 .panel--compact {
   width: min(320px, 84%);
   padding: 26px 24px;
+}
+
+.panel--complete {
+  width: min(440px, 90%);
+  padding: 28px 26px;
+  border-color: rgba(76, 212, 192, 0.4);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    0 0 36px rgba(76, 212, 192, 0.12);
+}
+
+.heading--complete {
+  color: var(--accent-cyan);
+  margin-bottom: 8px;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.stat-box {
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-amber);
 }
 
 .hero-emblem {

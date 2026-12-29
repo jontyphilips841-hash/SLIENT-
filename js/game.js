@@ -31,6 +31,8 @@
             }
           } else if (this.state.mode === SC.GAME_MODES.PAUSED) {
             this.resumeGame();
+          } else if (this.state.mode === SC.GAME_MODES.COMPLETE) {
+            this.startNextLevel();
           }
         }
       });
@@ -81,6 +83,7 @@
         this.state.world.walls = layout.walls;
         this.state.world.obstacles = layout.obstacles;
         this.state.world.deliveries = layout.deliveries;
+        this.state.world.packages = SC.Items.createPackages(layout.deliveries);
         this.state.world.extraction = layout.extraction;
         this.state.world.spawn = layout.spawn;
         this.state.courier.x = layout.spawn.x;
@@ -118,6 +121,14 @@
       }
     }
 
+    startNextLevel() {
+      const levels = this.config.LEVELS;
+      const idx = levels.findIndex((l) => l.id === this.state.selectedLevelId);
+      const nextIdx = (idx + 1) % levels.length;
+      this.state.selectedLevelId = levels[nextIdx].id;
+      this.startGame();
+    }
+
     returnToMenu() {
       const selectedLevelId = this.state.selectedLevelId;
       this.state = SC.createInitialState(this.config, selectedLevelId);
@@ -153,10 +164,25 @@
         this.state.elapsedTime += dt;
         this._updateCourier(dt);
 
+        const pickupResult = SC.Items.updatePickups(this.state, dt);
+        if (pickupResult.pickedUp) {
+          this._emitHud();
+        }
+        if (pickupResult.reachedExit) {
+          this.state.mode = SC.GAME_MODES.COMPLETE;
+          this._emitHud();
+        }
+
         // Hook points for future phases:
         // this._updateGuards(dt);
-        // this._updateObjectives(dt);
         // this._checkDetection();
+      } else if (this.state.mode === SC.GAME_MODES.COMPLETE) {
+        // Keep completion burst fading smoothly behind the overlay
+        for (let i = this.state.effects.length - 1; i >= 0; i--) {
+          const fx = this.state.effects[i];
+          fx.life -= dt * 1.1;
+          if (fx.life <= 0) this.state.effects.splice(i, 1);
+        }
       }
 
       this._hudAccum += dt;

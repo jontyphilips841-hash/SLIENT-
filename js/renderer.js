@@ -39,8 +39,16 @@
       this._drawShadows(ctx, layout);
 
       this._drawSpawnPad(ctx, layout.spawn, layout.theme.accent);
-      this._drawExtractionPad(ctx, layout.extraction, state.ambientTime);
-      this._drawDeliveries(ctx, layout.deliveries, state.ambientTime);
+      this._drawExtractionPad(
+        ctx,
+        layout.extraction,
+        state.ambientTime,
+        state.extractionUnlocked,
+        state.collectedCount,
+        state.world.packages.length,
+        state.lockedHintTimer
+      );
+      SC.Items.drawPackages(ctx, state.world.packages, state.ambientTime);
 
       // Cast drop shadows before drawing solid wall & obstacle tops
       this._drawRectShadows(ctx, layout.walls, 6, 8, 0.42);
@@ -57,6 +65,7 @@
       } else {
         SC.Player.drawFootsteps(ctx, state.courier);
         SC.Player.drawPlayer(ctx, state.courier, state.ambientTime, this.config);
+        SC.Items.drawEffects(ctx, state.effects);
         this._drawHudStrip(ctx, state, layout);
       }
 
@@ -323,70 +332,58 @@
       ctx.restore();
     }
 
-    _drawDeliveries(ctx, deliveries, time) {
-      const pulse = 0.5 + 0.5 * Math.sin(time * 3.2);
+    _drawExtractionPad(ctx, ex, time, unlocked, collected, total, lockedHintTimer) {
+      const pulse = 0.5 + 0.5 * Math.sin(time * (unlocked ? 4.2 : 2.2) + 1.2);
+      const isWarning = lockedHintTimer > 0 && !unlocked;
 
-      for (const d of deliveries || []) {
-        ctx.save();
-        ctx.translate(d.x, d.y);
-
-        // Soft pulsing ring
-        ctx.strokeStyle = `rgba(245, 185, 66, ${(0.22 + pulse * 0.28).toFixed(3)})`;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.arc(0, 0, 18 + pulse * 5, 0, Math.PI * 2);
-        ctx.stroke();
-
-        // Diamond delivery drop marker
-        ctx.rotate(Math.PI / 4);
-        ctx.fillStyle = "rgba(245, 185, 66, 0.16)";
-        ctx.strokeStyle = "#f5b942";
-        ctx.lineWidth = 1.8;
-        ctx.fillRect(-11, -11, 22, 22);
-        ctx.strokeRect(-11, -11, 22, 22);
-        ctx.rotate(-Math.PI / 4);
-
-        // Label code
-        ctx.font = '700 9px "Cascadia Code", Consolas, monospace';
-        ctx.fillStyle = "#f5b942";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(d.id, 0, 0.5);
-
-        ctx.font = '600 8px "Cascadia Code", Consolas, monospace';
-        ctx.fillStyle = "rgba(245, 185, 66, 0.68)";
-        ctx.fillText(d.label, 0, 27);
-        ctx.restore();
-      }
-    }
-
-    _drawExtractionPad(ctx, ex, time) {
-      const pulse = 0.5 + 0.5 * Math.sin(time * 2.4 + 1.2);
       ctx.save();
       ctx.translate(ex.x, ex.y);
 
-      ctx.fillStyle = "rgba(76, 212, 192, 0.09)";
-      ctx.strokeStyle = `rgba(76, 212, 192, ${(0.45 + pulse * 0.35).toFixed(3)})`;
-      ctx.lineWidth = 1.8;
-      ctx.fillRect(-20, -20, 40, 40);
-      ctx.strokeRect(-20, -20, 40, 40);
+      if (unlocked) {
+        // Active bright cyan extraction pad once all packages are collected
+        ctx.fillStyle = "rgba(76, 212, 192, 0.14)";
+        ctx.strokeStyle = `rgba(76, 212, 192, ${(0.6 + pulse * 0.38).toFixed(3)})`;
+        ctx.lineWidth = 2.2;
+        ctx.fillRect(-22, -22, 44, 44);
+        ctx.strokeRect(-22, -22, 44, 44);
 
-      // Corner brackets inside extraction pad
-      ctx.strokeStyle = "#4cd4c0";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(0, 0, 11, 0, Math.PI * 2);
-      ctx.stroke();
+        ctx.strokeStyle = "#4cd4c0";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(0, 0, 12 + pulse * 2.5, 0, Math.PI * 2);
+        ctx.stroke();
 
-      ctx.font = '700 9px "Cascadia Code", Consolas, monospace';
-      ctx.fillStyle = "#4cd4c0";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("EX", 0, 0.5);
+        ctx.font = '700 10px "Cascadia Code", Consolas, monospace';
+        ctx.fillStyle = "#4cd4c0";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("EX", 0, 0.5);
 
-      ctx.font = '600 8px "Cascadia Code", Consolas, monospace';
-      ctx.fillStyle = "rgba(76, 212, 192, 0.7)";
-      ctx.fillText("EXIT", 0, 29);
+        ctx.font = '700 8px "Cascadia Code", Consolas, monospace';
+        ctx.fillStyle = "#4cd4c0";
+        ctx.fillText("EXIT OPEN", 0, 31);
+      } else {
+        // Locked destination until all delivery objects are collected
+        const border = isWarning ? "#f5b942" : "rgba(130, 152, 178, 0.45)";
+        ctx.fillStyle = isWarning ? "rgba(245, 185, 66, 0.12)" : "rgba(20, 28, 40, 0.55)";
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 4]);
+        ctx.fillRect(-20, -20, 40, 40);
+        ctx.strokeRect(-20, -20, 40, 40);
+        ctx.setLineDash([]);
+
+        ctx.font = '700 9px "Cascadia Code", Consolas, monospace';
+        ctx.fillStyle = isWarning ? "#f5b942" : "rgba(155, 182, 209, 0.55)";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("LOCK", 0, 0.5);
+
+        ctx.font = '600 8px "Cascadia Code", Consolas, monospace';
+        ctx.fillStyle = isWarning ? "#f5b942" : "rgba(155, 182, 209, 0.52)";
+        ctx.fillText(isWarning ? `NEED ${total - collected} MORE` : `EXIT ${collected}/${total}`, 0, 30);
+      }
+
       ctx.restore();
     }
 
@@ -466,7 +463,9 @@
       ctx.fillText(`${level.code} · ${level.name.toUpperCase()} // ${posture}${cover}`, 26, 15);
 
       ctx.textAlign = "right";
-      ctx.fillText(`DROPS: ${layout.deliveries.length}  ·  EXIT: EX  ·  FRAME ${state.frameCount}`, this.width - 26, 15);
+      const total = state.world.packages.length;
+      const exitStatus = state.extractionUnlocked ? "EXIT OPEN" : "EXIT LOCKED";
+      ctx.fillText(`PKG: ${state.collectedCount}/${total}  ·  ${exitStatus}  ·  FRAME ${state.frameCount}`, this.width - 26, 15);
 
       // Minimal bottom legend inside the outer margin
       const ly = this.height - 15;
