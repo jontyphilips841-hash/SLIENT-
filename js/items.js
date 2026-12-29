@@ -42,13 +42,19 @@
         pkg.collected = true;
         state.collectedCount += 1;
         courier.carryingCount = state.collectedCount;
+        courier.carriedPackages.push({
+          id: pkg.id,
+          label: pkg.label,
+          x: pkg.x,
+          y: pkg.y
+        });
         pickedUpNow = true;
 
         state.effects.push({
           kind: "pickup",
           x: pkg.x,
           y: pkg.y,
-          text: `+${pkg.id}`,
+          text: `CARRYING ${pkg.id}`,
           life: 1
         });
       }

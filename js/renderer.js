@@ -64,6 +64,7 @@
         this._drawMenuWatermark(ctx, state);
       } else {
         SC.Player.drawFootsteps(ctx, state.courier);
+        SC.Player.drawCarriedPackages(ctx, state.courier, state.ambientTime);
         SC.Player.drawPlayer(ctx, state.courier, state.ambientTime, this.config);
         SC.Items.drawEffects(ctx, state.effects);
         this._drawHudStrip(ctx, state, layout);
@@ -489,6 +490,36 @@
       ctx.strokeRect(272, ly - 4, 8, 8);
       ctx.fillStyle = "rgba(155, 182, 209, 0.65)";
       ctx.fillText("WALL / COVER", 285, ly);
+
+      // Bottom-right per-package carry checklist
+      const pkgs = state.world.packages || [];
+      let cx = this.width - 26;
+      ctx.textAlign = "right";
+      for (let i = pkgs.length - 1; i >= 0; i--) {
+        const pkg = pkgs[i];
+        const chipW = 48;
+        const chipX = cx - chipW;
+        const chipY = ly - 7;
+
+        ctx.fillStyle = pkg.collected
+          ? "rgba(76, 212, 192, 0.14)"
+          : "rgba(245, 185, 66, 0.08)";
+        ctx.strokeStyle = pkg.collected
+          ? "rgba(76, 212, 192, 0.65)"
+          : "rgba(245, 185, 66, 0.35)";
+        ctx.lineWidth = 1;
+        ctx.fillRect(chipX, chipY, chipW, 14);
+        ctx.strokeRect(chipX, chipY, chipW, 14);
+
+        ctx.font = '700 9px "Cascadia Code", Consolas, monospace';
+        ctx.fillStyle = pkg.collected ? "#4cd4c0" : "rgba(245, 185, 66, 0.8)";
+        ctx.textAlign = "center";
+        ctx.fillText(pkg.collected ? `✓ ${pkg.id}` : `· ${pkg.id}`, chipX + chipW * 0.5, ly + 0.5);
+        cx = chipX - 6;
+      }
+      ctx.textAlign = "right";
+      ctx.fillStyle = "rgba(155, 182, 209, 0.5)";
+      ctx.fillText("CARRY:", cx - 4, ly);
       ctx.restore();
     }
 

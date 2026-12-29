@@ -72,6 +72,7 @@
       nextFoot: 1, // Alternates left (-1) and right (1)
       footsteps: [], // Subtle fading boot prints
       carryingCount: 0,
+      carriedPackages: [], // Actual parcel objects trailing beside the courier
       noiseRadius: 18
     };
   }
@@ -185,12 +186,106 @@
     const shadows = world.layout && world.layout.shadows ? world.layout.shadows : [];
     player.inShadow = shadows.some((rect) => pointInRect(player.x, player.y, rect));
 
+    // Smoothly trail each carried delivery parcel near the courier sprite
+    updateCarriedPackages(player, dt);
+
     // Smooth dynamic stealth noise radius
     const speedRatio = Math.min(player.speed / P.WALK_SPEED, 1);
     const baseNoise = sneaking ? 20 : 22;
     const motionNoise = sneaking ? 10 : 34;
     const targetNoise = baseNoise + speedRatio * motionNoise;
     player.noiseRadius += (targetNoise - player.noiseRadius) * damp(10, dt);
+  }
+
+  function updateCarriedPackages(player, dt) {
+    const carried = player.carriedPackages;
+    if (!carried || !carried.length) return;
+
+    const count = carried.length;
+    const followBlend = damp(11, dt);
+
+    for (let i = 0; i < count; i++) {
+      const item = carried[i];
+      // Fan carried parcels neatly behind/beside the courier so each stays readable
+      const spread = count === 1 ? 0.55 : (i - (count - 1) * 0.5) * 0.72;
+      const offsetAngle = player.facing + Math.PI + spread;
+      const dist = count === 1 ? 23 : 25 + (i % 2) * 3;
+      const targetX = player.x + Math.cos(offsetAngle) * dist;
+      const targetY = player.y + Math.sin(offsetAngle) * dist;
+
+      item.x += (targetX - item.x) * followBlend;
+      item.y += (targetY - item.y) * followBlend;
+    }
+  }
+
+  function drawCarriedPackages(ctx, player, time) {
+    const carried = player.carriedPackages;
+    if (!carried || !carried.length) return;
+
+    const isStealth = player.sneaking || player.inShadow;
+    const lineColor = isStealth ? "rgba(76, 212, 192, 0.35)" : "rgba(245, 185, 66, 0.42)";
+
+    ctx.save();
+    for (let i = 0; i < carried.length; i++) {
+      const item = carried[i];
+      const bob = Math.sin(time * 4.5 + i * 1.4) * 1.6;
+      const px = item.x;
+      const py = item.y + bob;
+
+      // Subtle tactical carry tether linking parcel to courier satchel
+      ctx.strokeStyle = lineColor;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 3]);
+      ctx.beginPath();
+      ctx.moveTo(player.x, player.y);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.save();
+      ctx.translate(px, py);
+
+      // Soft shadow beneath floating carried parcel
+      ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+      ctx.beginPath();
+      ctx.ellipse(1.5, 6 - bob * 0.5, 7, 3.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Miniature carried briefcase / delivery parcel
+      ctx.strokeStyle = "#f5b942";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-2.5, -4.5);
+      ctx.lineTo(-2.5, -6.8);
+      ctx.lineTo(2.5, -6.8);
+      ctx.lineTo(2.5, -4.5);
+      ctx.stroke();
+
+      ctx.fillStyle = "#5c4028";
+      ctx.strokeStyle = isStealth ? "#4cd4c0" : "#f5b942";
+      ctx.lineWidth = 1.3;
+      ctx.fillRect(-7, -4.5, 14, 9.5);
+      ctx.strokeRect(-7, -4.5, 14, 9.5);
+
+      // Center clasp & glowing beacon LED
+      ctx.fillStyle = "#171d26";
+      ctx.fillRect(-1.5, -4.5, 3, 9.5);
+      ctx.shadowColor = "#ffd166";
+      ctx.shadowBlur = 7;
+      ctx.fillStyle = "#ffd166";
+      ctx.fillRect(-1.2, -1.2, 2.4, 2.4);
+      ctx.shadowBlur = 0;
+
+      // Crisp micro-ID label so each carried delivery object is identifiable
+      ctx.font = '700 7px "Cascadia Code", Consolas, monospace';
+      ctx.fillStyle = isStealth ? "#4cd4c0" : "#f5b942";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(item.id, 0, 10.5);
+
+      ctx.restore();
+    }
+    ctx.restore();
   }
 
   function drawFootsteps(ctx, player) {
@@ -369,6 +464,8 @@
   SC.Player = Object.freeze({
     createPlayer,
     updatePlayer,
+    updateCarriedPackages,
+    drawCarriedPackages,
     drawFootsteps,
     drawPlayer,
     resolveCircleRectCollisions

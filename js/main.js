@@ -44,6 +44,7 @@
 
     const statusDot = document.getElementById("statusDot");
     const hudLevel = document.getElementById("hudLevel");
+    const hudCarry = document.getElementById("hudCarry");
     const hudPackages = document.getElementById("hudPackages");
     const hudState = document.getElementById("hudState");
     const hudTime = document.getElementById("hudTime");
@@ -95,6 +96,9 @@
       const selectedLevel = SC.CONFIG.LEVELS.find((l) => l.id === state.selectedLevelId)
         || SC.CONFIG.LEVELS[0];
       const totalPackages = state.world.packages.length;
+      const carried = state.courier.carriedPackages || [];
+      const carriedIds = carried.map((p) => p.id).join(", ");
+      const allCarried = totalPackages > 0 && state.collectedCount >= totalPackages;
 
       menuOverlay.classList.toggle("overlay--active", state.mode === MENU && state.menuView === MAIN);
       instructionsOverlay.classList.toggle("overlay--active", state.mode === MENU && state.menuView === INSTRUCTIONS);
@@ -110,8 +114,18 @@
       statusDot.classList.toggle("is-complete", state.mode === COMPLETE);
 
       hudLevel.textContent = selectedLevel.code;
+      if (state.mode === MENU) {
+        hudCarry.textContent = "CARRY: --";
+      } else if (carried.length === 0) {
+        hudCarry.textContent = "CARRY: NONE";
+      } else {
+        hudCarry.textContent = `CARRYING: ${carriedIds}`;
+      }
+      hudCarry.classList.toggle("is-carrying", state.mode !== MENU && carried.length > 0 && !allCarried);
+      hudCarry.classList.toggle("is-complete", state.mode !== MENU && allCarried);
+
       hudPackages.textContent = `PKG: ${state.collectedCount}/${totalPackages}`;
-      hudPackages.classList.toggle("is-ready", totalPackages > 0 && state.collectedCount >= totalPackages);
+      hudPackages.classList.toggle("is-ready", allCarried);
       hudState.textContent = `STATE: ${state.mode}`;
       hudTime.textContent = formatTime(state.elapsedTime);
       hudFps.textContent = state.fps > 0 ? `FPS: ${Math.round(state.fps)}` : "FPS: --";
@@ -156,8 +170,10 @@
         footerCoords.textContent = "EXIT: SECURED";
       } else {
         const objectiveHint = state.extractionUnlocked
-          ? "<strong>EXIT OPEN!</strong> Reach <strong>EX</strong> to extract"
-          : `Collect package (${state.collectedCount}/${totalPackages}) before reaching <strong>EX</strong>`;
+          ? `Carrying <strong>${carriedIds}</strong> &middot; <strong>EXIT OPEN!</strong> Reach <strong>EX</strong>`
+          : carried.length > 0
+            ? `Carrying <strong>${carriedIds}</strong> &middot; Collect remaining (${state.collectedCount}/${totalPackages})`
+            : `No package carried yet &middot; Collect <strong>D1${totalPackages > 1 ? `–D${totalPackages}` : ""}</strong>`;
         footerHint.innerHTML = `${objectiveHint} &middot; <strong>Shift</strong> Sneak`;
         footerCoords.textContent = `POS: ${Math.round(state.courier.x)}, ${Math.round(state.courier.y)}`;
       }
