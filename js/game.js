@@ -88,6 +88,9 @@
         this.state.world.layout = layout;
         this.state.world.walls = layout.walls;
         this.state.world.obstacles = layout.obstacles;
+        this.state.world.movingObstacles = (layout.movingObstacles || []).map((m) =>
+          Object.assign({}, m, { baseX: m.x, baseY: m.y })
+        );
         this.state.world.deliveries = layout.deliveries;
         this.state.world.packages = SC.Items.createPackages(layout.deliveries);
         this.state.world.sensors = SC.Sensors.createSensors(layout.sensors);
@@ -169,6 +172,7 @@
 
       if (this.state.mode === SC.GAME_MODES.PLAYING) {
         this.state.elapsedTime += dt;
+        this._updateMovingObstacles(this.state.ambientTime);
         this._updateCourier(dt);
         SC.Sensors.updateSensors(this.state, dt);
 
@@ -197,6 +201,19 @@
       if (this._hudAccum >= 0.1) {
         this._hudAccum = 0;
         this._emitHud();
+      }
+    }
+
+    _updateMovingObstacles(time) {
+      const movers = this.state.world.movingObstacles;
+      if (!movers || !movers.length) return;
+      for (const m of movers) {
+        const offset = Math.sin(time * m.speed + (m.phase || 0)) * m.range;
+        if (m.axis === "x") {
+          m.x = m.baseX + offset;
+        } else {
+          m.y = m.baseY + offset;
+        }
       }
     }
 

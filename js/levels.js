@@ -306,6 +306,12 @@
         tileRect(16.0, 0.8, 1.8, 0.8, { kind: "server" }),
         tileRect(16.0, 8.4, 1.8, 0.8, { kind: "server" })
       ],
+      movingObstacles: [
+        Object.assign(tileRect(3.4, 4.4, 0.7, 1.0), { kind: "mover", axis: "y", range: 72, speed: 1.5, phase: 0 }),
+        Object.assign(tileRect(7.6, 1.0, 1.0, 0.6), { kind: "mover", axis: "x", range: 64, speed: 1.3, phase: 1.4 }),
+        Object.assign(tileRect(9.2, 4.6, 0.7, 0.9), { kind: "mover", axis: "y", range: 52, speed: 1.8, phase: 2.2 }),
+        Object.assign(tileRect(15.2, 4.2, 0.7, 1.0), { kind: "mover", axis: "y", range: 68, speed: 1.6, phase: 0.7 })
+      ],
       spawn: tilePoint(1.4, 1.6),
       deliveries: [
         Object.assign(tilePoint(9.5, 1.6), { id: "D1", label: "NORTH WING" }),
@@ -313,10 +319,12 @@
         Object.assign(tilePoint(13.4, 8.4), { id: "D3", label: "VAULT LOCK" })
       ],
       sensors: [
-        Object.assign(tilePoint(5.6, 1.6), { id: "S1", radius: 76, label: "MIC" }),
-        Object.assign(tilePoint(5.6, 5.0), { id: "S2", radius: 74, label: "MIC" }),
-        Object.assign(tilePoint(13.4, 1.6), { id: "S3", radius: 76, label: "MIC" }),
-        Object.assign(tilePoint(13.4, 5.0), { id: "S4", radius: 74, label: "MIC" })
+        Object.assign(tilePoint(5.6, 1.6), { id: "S1", radius: 74, label: "MIC" }),
+        Object.assign(tilePoint(5.6, 5.0), { id: "S2", radius: 70, label: "MIC" }),
+        Object.assign(tilePoint(13.4, 1.6), { id: "S3", radius: 74, label: "MIC" }),
+        Object.assign(tilePoint(13.4, 5.0), { id: "S4", radius: 70, label: "MIC" }),
+        Object.assign(tilePoint(9.5, 8.2), { id: "S5", radius: 66, label: "MIC" }),
+        Object.assign(tilePoint(16.2, 5.0), { id: "S6", radius: 60, label: "MIC" })
       ],
       extraction: tilePoint(17.5, 5.0)
     };

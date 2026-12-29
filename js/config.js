@@ -9,7 +9,7 @@
 
   SC.CONFIG = Object.freeze({
     TITLE: "Silent Courier",
-    PHASE: 14,
+    PHASE: 15,
 
     // Logical canvas resolution (scaled cleanly to device pixel ratio)
     CANVAS: Object.freeze({
@@ -81,10 +81,10 @@
       Object.freeze({
         id: "sector-04",
         code: "SECTOR 04",
-        name: "Blackout Tower",
+        name: "Advanced Security Zone",
         difficulty: "Ghost",
         packages: 3,
-        description: "Zero-margin extraction through high-security floors."
+        description: "Moving security barriers and dense overlapping sound sensors."
       })
     ])
   });

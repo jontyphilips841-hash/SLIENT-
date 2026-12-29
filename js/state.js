@@ -55,6 +55,9 @@
         layout,
         walls: layout.walls,
         obstacles: layout.obstacles,
+        movingObstacles: (layout.movingObstacles || []).map((m) =>
+          Object.assign({}, m, { baseX: m.x, baseY: m.y })
+        ),
         deliveries: layout.deliveries,
         packages: SC.Items.createPackages(layout.deliveries),
         sensors: SC.Sensors.createSensors(layout.sensors),

@@ -79,18 +79,21 @@
     const prevY = player.y;
     const solidsWalls = world.walls;
     const solidsObstacles = world.obstacles;
+    const solidsMovers = world.movingObstacles;
     const col = SC.Collision;
 
     player.x += player.vx * dt;
     const hitWallX = col.resolveCircleRects(player, solidsWalls);
     const hitObsX = col.resolveCircleRects(player, solidsObstacles);
+    const hitMovX = col.resolveCircleRects(player, solidsMovers);
 
     player.y += player.vy * dt;
     const hitWallY = col.resolveCircleRects(player, solidsWalls);
     const hitObsY = col.resolveCircleRects(player, solidsObstacles);
+    const hitMovY = col.resolveCircleRects(player, solidsMovers);
 
     const hitBound = col.clampToPlayableBounds(player, SC.GRID);
-    player.colliding = hitWallX || hitObsX || hitWallY || hitObsY || hitBound;
+    player.colliding = hitWallX || hitObsX || hitMovX || hitWallY || hitObsY || hitMovY || hitBound;
 
     // Measure actual displacement so pushing into a wall stops stride/noise cleanly
     const actualDx = player.x - prevX;

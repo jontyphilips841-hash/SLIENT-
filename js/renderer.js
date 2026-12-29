@@ -58,6 +58,7 @@
 
       this._drawWalls(ctx, layout);
       this._drawObstacles(ctx, layout);
+      this._drawMovingObstacles(ctx, state.world.movingObstacles);
 
       this._drawArenaBounds(ctx, layout.theme.accent);
 
@@ -323,6 +324,49 @@
           ctx.fillRect(ob.x + 4, y, ob.w - 8, 3);
         }
       }
+    }
+
+    _drawMovingObstacles(ctx, movers) {
+      if (!movers || !movers.length) return;
+
+      ctx.save();
+      for (const m of movers) {
+        // Subtle dashed patrol track rail so players can read timing
+        ctx.strokeStyle = "rgba(224, 108, 117, 0.28)";
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        if (m.axis === "x") {
+          const cy = m.baseY + m.h * 0.5;
+          ctx.moveTo(m.baseX - m.range + m.w * 0.5, cy);
+          ctx.lineTo(m.baseX + m.range + m.w * 0.5, cy);
+        } else {
+          const cx = m.baseX + m.w * 0.5;
+          ctx.moveTo(cx, m.baseY - m.range + m.h * 0.5);
+          ctx.lineTo(cx, m.baseY + m.range + m.h * 0.5);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Drop shadow
+        ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
+        ctx.fillRect(m.x + 4, m.y + 5, m.w, m.h);
+
+        // Moving security barrier body
+        ctx.fillStyle = "#2b1d24";
+        ctx.strokeStyle = "#e06c75";
+        ctx.lineWidth = 1.6;
+        ctx.fillRect(m.x, m.y, m.w, m.h);
+        ctx.strokeRect(m.x, m.y, m.w, m.h);
+
+        // Glowing hazard core stripe
+        ctx.shadowColor = "#ff5c6a";
+        ctx.shadowBlur = 8;
+        ctx.fillStyle = "#ff5c6a";
+        ctx.fillRect(m.x + 4, m.y + m.h * 0.5 - 2, m.w - 8, 4);
+        ctx.shadowBlur = 0;
+      }
+      ctx.restore();
     }
 
     _drawBarrier(ctx, ob) {
