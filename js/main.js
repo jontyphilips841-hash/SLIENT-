@@ -62,6 +62,7 @@
     const completeTime = document.getElementById("completeTime");
     const completePackages = document.getElementById("completePackages");
     const completeAlerts = document.getElementById("completeAlerts");
+    const failedSubtitle = document.getElementById("failedSubtitle");
 
     if (!canvas) {
       console.error("Silent Courier: #gameCanvas element not found.");
@@ -172,11 +173,15 @@
       if (state.mode === COMPLETE) {
         const isLast = SC.CONFIG.LEVELS[SC.CONFIG.LEVELS.length - 1].id === selectedLevel.id;
         completeTitle.textContent = `${selectedLevel.code} CLEARED`;
-        completeSubtitle.textContent = `${selectedLevel.name} package delivery secured.`;
+        completeSubtitle.textContent = `${selectedLevel.name} delivered without detection.`;
         completeTime.textContent = formatTime(state.elapsedTime);
         completePackages.textContent = `${state.collectedCount}/${totalPackages}`;
         completeAlerts.textContent = String(state.alertCount || 0);
         nextLevelBtn.textContent = isLast ? "Play Again" : "Next Sector";
+      } else if (state.mode === FAILED) {
+        const sensorTag = state.failedSensorId ? ` (${state.failedSensorId})` : "";
+        failedSubtitle.textContent =
+          `Detected by sound sensor${sensorTag} in ${selectedLevel.name}. Retry and move silently with Shift/C.`;
       }
 
       startLevelBadge.textContent = selectedLevel.code;

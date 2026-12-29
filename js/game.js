@@ -178,9 +178,10 @@
         this._updateCourier(dt);
         SC.Sensors.updateSensors(this.state, dt);
 
-        // Zero-alert finale (Level 5): any triggered sensor fails the mission
-        const activeLevel = this.getSelectedLevel();
-        if (activeLevel && activeLevel.zeroAlert && this.state.alertActive) {
+        // Lose condition: if any sound sensor detects the player, fail the mission
+        if (this.state.alertActive) {
+          const tripped = (this.state.world.sensors || []).find((s) => s.triggered);
+          this.state.failedSensorId = tripped ? tripped.id : "";
           this.state.mode = SC.GAME_MODES.FAILED;
           this._emitHud();
           return;
