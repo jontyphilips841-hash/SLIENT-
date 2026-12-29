@@ -44,7 +44,9 @@
       }
 
       if (!event.repeat) {
-        if ((code === "Escape" || code === "KeyP") && this.handlers.onTogglePause) {
+        if (code === "Escape" && this.handlers.onEscape) {
+          this.handlers.onEscape();
+        } else if ((code === "Escape" || code === "KeyP") && this.handlers.onTogglePause) {
           this.handlers.onTogglePause();
         } else if (code === "Enter" && this.handlers.onConfirm) {
           this.handlers.onConfirm();

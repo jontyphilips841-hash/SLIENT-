@@ -9,7 +9,7 @@
 
   SC.CONFIG = Object.freeze({
     TITLE: "Silent Courier",
-    PHASE: 1,
+    PHASE: 2,
 
     // Logical canvas resolution (scaled cleanly to device pixel ratio)
     CANVAS: Object.freeze({
@@ -46,6 +46,42 @@
       RADIUS: 14,
       WALK_SPEED: 220,
       SNEAK_SPEED: 115
-    })
+    }),
+
+    // Sector catalog displayed in Level Selection (ready for Phase 3+ layouts)
+    LEVELS: Object.freeze([
+      Object.freeze({
+        id: "sector-01",
+        code: "SECTOR 01",
+        name: "Rooftop Relay",
+        difficulty: "Easy",
+        packages: 1,
+        description: "Wide sightlines and low patrol density for silent entry."
+      }),
+      Object.freeze({
+        id: "sector-02",
+        code: "SECTOR 02",
+        name: "Night Market",
+        difficulty: "Normal",
+        packages: 2,
+        description: "Tight alleys, staggered lights, and flanking routes."
+      }),
+      Object.freeze({
+        id: "sector-03",
+        code: "SECTOR 03",
+        name: "Harbor Vault",
+        difficulty: "Hard",
+        packages: 3,
+        description: "Intersecting sweep cones across cargo containers."
+      }),
+      Object.freeze({
+        id: "sector-04",
+        code: "SECTOR 04",
+        name: "Blackout Tower",
+        difficulty: "Ghost",
+        packages: 3,
+        description: "Zero-margin extraction through high-security floors."
+      })
+    ])
   });
 })(window);

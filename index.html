@@ -15,6 +15,7 @@
           <span class="hud-title">SILENT COURIER</span>
         </div>
         <div class="hud-metrics">
+          <span class="hud-chip" id="hudLevel">SECTOR 01</span>
           <span class="hud-chip" id="hudState">STATE: MENU</span>
           <span class="hud-chip" id="hudTime">00:00</span>
           <span class="hud-chip" id="hudFps">FPS: --</span>
@@ -32,21 +33,110 @@
           Your browser does not support HTML5 Canvas.
         </canvas>
 
-        <!-- Menu Overlay -->
-        <section class="overlay overlay--active" id="menuOverlay" aria-label="Main Menu">
-          <div class="panel">
-            <p class="eyebrow">PHASE 01 &middot; SETUP &amp; INITIALIZATION</p>
+        <!-- Start Screen Overlay -->
+        <section class="overlay overlay--menu overlay--active" id="menuOverlay" aria-label="Start Screen">
+          <div class="panel panel--hero">
+            <div class="hero-emblem" aria-hidden="true">
+              <span class="emblem-ring"></span>
+              <span class="emblem-dot"></span>
+            </div>
+            <p class="eyebrow">PHASE 02 &middot; STEALTH OPERATIONS</p>
             <h1 class="title">SILENT<br /><span>COURIER</span></h1>
             <p class="subtitle">
-              Canvas initialized, game loop ready. Move silently through the shadows.
+              Slip past the night grid. Keep your signature low. Deliver unseen.
             </p>
-            <button class="btn-primary" id="startBtn" type="button">
-              Initialize Mission
-            </button>
+
+            <nav class="menu-actions" aria-label="Main Menu Actions">
+              <button class="btn-menu btn-primary" id="startBtn" type="button">
+                <span>Start Game</span>
+                <span class="btn-meta" id="startLevelBadge">Sector 01</span>
+              </button>
+              <button class="btn-menu btn-secondary" id="levelsBtn" type="button">
+                <span>Level Selection</span>
+                <span class="btn-meta" id="selectedLevelLabel">Rooftop Relay</span>
+              </button>
+              <button class="btn-menu btn-secondary" id="instructionsBtn" type="button">
+                <span>Instructions</span>
+                <span class="btn-meta">Briefing</span>
+              </button>
+            </nav>
+
             <div class="controls-hint">
-              <span><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move</span>
+              <span><kbd>Enter</kbd> Start Game</span>
               <span><kbd>Shift</kbd> Sneak</span>
               <span><kbd>P</kbd> / <kbd>Esc</kbd> Pause</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Instructions Overlay -->
+        <section class="overlay" id="instructionsOverlay" aria-label="Instructions">
+          <div class="panel panel--wide">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">FIELD MANUAL</p>
+                <h2 class="heading heading--flush">INSTRUCTIONS</h2>
+              </div>
+              <button class="btn-close" id="closeInstructionsBtn" type="button" aria-label="Close instructions">&times;</button>
+            </div>
+
+            <div class="briefing-grid">
+              <div class="briefing-card">
+                <h3 class="briefing-title">Objective</h3>
+                <p class="briefing-text">
+                  Infiltrate each sector, move silently across the grid, stay clear of patrols, and deliver the package undetected.
+                </p>
+              </div>
+              <div class="briefing-card">
+                <h3 class="briefing-title">Stealth Signature</h3>
+                <p class="briefing-text">
+                  Walking emits a wider <span class="tone-amber">amber</span> noise ring. Holding <kbd>Shift</kbd> shifts to a quieter <span class="tone-cyan">cyan</span> sneak ring.
+                </p>
+              </div>
+            </div>
+
+            <div class="keymap-grid" aria-label="Controls">
+              <div class="keymap-item">
+                <div class="keymap-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>Arrows</kbd></div>
+                <span class="keymap-desc">Move courier</span>
+              </div>
+              <div class="keymap-item">
+                <div class="keymap-keys"><kbd>Shift</kbd></div>
+                <span class="keymap-desc">Hold to sneak</span>
+              </div>
+              <div class="keymap-item">
+                <div class="keymap-keys"><kbd>P</kbd> / <kbd>Esc</kbd></div>
+                <span class="keymap-desc">Pause or go back</span>
+              </div>
+              <div class="keymap-item">
+                <div class="keymap-keys"><kbd>Enter</kbd></div>
+                <span class="keymap-desc">Start / resume</span>
+              </div>
+            </div>
+
+            <div class="btn-row btn-row--end">
+              <button class="btn-secondary" id="instructionsBackBtn" type="button">Back</button>
+              <button class="btn-primary" id="instructionsStartBtn" type="button">Start Game</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Level Selection Overlay -->
+        <section class="overlay" id="levelsOverlay" aria-label="Level Selection">
+          <div class="panel panel--wide">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">SECTOR INDEX</p>
+                <h2 class="heading heading--flush">LEVEL SELECTION</h2>
+              </div>
+              <button class="btn-close" id="closeLevelsBtn" type="button" aria-label="Close level selection">&times;</button>
+            </div>
+
+            <div class="level-grid" id="levelGrid" role="radiogroup" aria-label="Available sectors"></div>
+
+            <div class="btn-row btn-row--end">
+              <button class="btn-secondary" id="levelsBackBtn" type="button">Back</button>
+              <button class="btn-primary" id="deployBtn" type="button">Deploy Sector</button>
             </div>
           </div>
         </section>
@@ -65,7 +155,7 @@
       </div>
 
       <footer class="status-footer">
-        <span id="footerHint">Press <strong>Enter</strong> or click <strong>Initialize Mission</strong> to enter the arena.</span>
+        <span id="footerHint">Press <strong>Enter</strong> or click <strong>Start Game</strong> to deploy.</span>
         <span id="footerCoords">POS: --, --</span>
       </footer>
     </div>

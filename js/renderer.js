@@ -30,10 +30,13 @@
 
       this._drawBackground(ctx);
       this._drawGrid(ctx);
-      this._drawRadarSweep(ctx, state.ambientTime);
+      this._drawAmbientNodes(ctx, state.ambientTime);
+      this._drawRadarSweep(ctx, state.ambientTime, state.mode === SC.GAME_MODES.MENU);
       this._drawArenaBounds(ctx);
 
-      if (state.mode !== SC.GAME_MODES.MENU) {
+      if (state.mode === SC.GAME_MODES.MENU) {
+        this._drawMenuWatermark(ctx, state);
+      } else {
         this._drawTrail(ctx, state.courier);
         this._drawCourier(ctx, state.courier, state.ambientTime);
         this._drawCanvasLabel(ctx, state);
@@ -81,15 +84,67 @@
       }
     }
 
-    _drawRadarSweep(ctx, time) {
-      const cx = this.width * 0.5;
-      const cy = this.height * 0.5;
-      const maxRadius = 210;
-      const pulse = (time * 0.35) % 1;
-      const r = 24 + pulse * maxRadius;
-      const alpha = (1 - pulse) * 0.16;
+    _drawAmbientNodes(ctx, time) {
+      const nodes = [
+        [0.14, 0.24, 0.0],
+        [0.86, 0.22, 1.4],
+        [0.18, 0.78, 2.7],
+        [0.82, 0.74, 4.1],
+        [0.32, 0.16, 5.2],
+        [0.68, 0.84, 3.3]
+      ];
 
       ctx.save();
+      for (const [nx, ny, phase] of nodes) {
+        const x = nx * this.width;
+        const y = ny * this.height + Math.sin(time * 0.7 + phase) * 5;
+        const alpha = 0.2 + 0.18 * (0.5 + 0.5 * Math.sin(time * 1.4 + phase));
+
+        ctx.fillStyle = `rgba(76, 212, 192, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = `rgba(76, 212, 192, ${(alpha * 0.5).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(x, y, 9 + Math.sin(time * 1.2 + phase) * 2.5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    _drawRadarSweep(ctx, time, showBeam) {
+      const cx = this.width * 0.5;
+      const cy = this.height * 0.5;
+      const maxRadius = 230;
+      const pulse = (time * 0.35) % 1;
+      const r = 24 + pulse * maxRadius;
+      const alpha = (1 - pulse) * 0.18;
+
+      ctx.save();
+      if (showBeam) {
+        const angle = (time * 0.45) % (Math.PI * 2);
+        const coneWidth = 0.55;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, maxRadius + 30, angle - coneWidth, angle);
+        ctx.closePath();
+        const beamGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, maxRadius + 30);
+        beamGrad.addColorStop(0, "rgba(76, 212, 192, 0.12)");
+        beamGrad.addColorStop(1, "rgba(76, 212, 192, 0.0)");
+        ctx.fillStyle = beamGrad;
+        ctx.fill();
+
+        // Outer dashed range ring
+        ctx.strokeStyle = "rgba(126, 162, 196, 0.12)";
+        ctx.setLineDash([4, 6]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, maxRadius - 20, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
       ctx.strokeStyle = `rgba(76, 212, 192, ${alpha.toFixed(3)})`;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
@@ -105,6 +160,22 @@
       ctx.moveTo(cx, cy - 10);
       ctx.lineTo(cx, cy + 10);
       ctx.stroke();
+      ctx.restore();
+    }
+
+    _drawMenuWatermark(ctx, state) {
+      const pad = this.config.CANVAS.PADDING;
+      const level = this.config.LEVELS.find((l) => l.id === state.selectedLevelId)
+        || this.config.LEVELS[0];
+
+      ctx.save();
+      ctx.font = '11px "Cascadia Code", Consolas, monospace';
+      ctx.fillStyle = this.config.COLORS.TEXT_DIM;
+      ctx.textBaseline = "top";
+      ctx.fillText(`LINK STANDBY // ${level.code} · ${level.name.toUpperCase()}`, pad + 12, pad + 10);
+
+      ctx.textAlign = "right";
+      ctx.fillText("GRID 960x540 // 60HZ", this.width - pad - 12, pad + 10);
       ctx.restore();
     }
 
@@ -217,8 +288,10 @@
       ctx.fillStyle = this.config.COLORS.TEXT_DIM;
       ctx.textBaseline = "top";
 
+      const level = this.config.LEVELS.find((l) => l.id === state.selectedLevelId)
+        || this.config.LEVELS[0];
       const posture = state.courier.sneaking ? "SNEAK" : "WALK";
-      ctx.fillText(`SECTOR 00 // ${posture} MODE`, pad + 12, pad + 10);
+      ctx.fillText(`${level.code} // ${posture} MODE`, pad + 12, pad + 10);
       ctx.textAlign = "right";
       ctx.fillText(`FRAME ${state.frameCount}`, this.width - pad - 12, pad + 10);
       ctx.restore();

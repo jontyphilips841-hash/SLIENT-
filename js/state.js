@@ -13,12 +13,21 @@
     PAUSED: "PAUSED"
   });
 
-  function createInitialState(config) {
+  const MENU_VIEWS = Object.freeze({
+    MAIN: "MAIN",
+    INSTRUCTIONS: "INSTRUCTIONS",
+    LEVELS: "LEVELS"
+  });
+
+  function createInitialState(config, selectedLevelId) {
     const startX = config.CANVAS.WIDTH * 0.5;
     const startY = config.CANVAS.HEIGHT * 0.5;
+    const defaultLevelId = config.LEVELS[0].id;
 
     return {
       mode: GAME_MODES.MENU,
+      menuView: MENU_VIEWS.MAIN,
+      selectedLevelId: selectedLevelId || defaultLevelId,
       elapsedTime: 0, // Active gameplay time in seconds
       ambientTime: 0, // Continuous visual time (for menu radar pulse)
       frameCount: 0,
@@ -47,5 +56,6 @@
   }
 
   SC.GAME_MODES = GAME_MODES;
+  SC.MENU_VIEWS = MENU_VIEWS;
   SC.createInitialState = createInitialState;
 })(window);

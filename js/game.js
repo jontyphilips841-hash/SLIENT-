@@ -14,10 +14,21 @@
       this.state = SC.createInitialState(config);
       this.renderer = new SC.Renderer(canvas, config);
       this.input = new SC.InputManager({
+        onEscape: () => {
+          if (this.state.mode === SC.GAME_MODES.MENU) {
+            if (this.state.menuView !== SC.MENU_VIEWS.MAIN) {
+              this.setMenuView(SC.MENU_VIEWS.MAIN);
+            }
+          } else {
+            this.togglePause();
+          }
+        },
         onTogglePause: () => this.togglePause(),
         onConfirm: () => {
           if (this.state.mode === SC.GAME_MODES.MENU) {
-            this.startGame();
+            if (this.state.menuView !== SC.MENU_VIEWS.INSTRUCTIONS) {
+              this.startGame();
+            }
           } else if (this.state.mode === SC.GAME_MODES.PAUSED) {
             this.resumeGame();
           }
@@ -49,8 +60,27 @@
       window.removeEventListener("resize", this._boundResize);
     }
 
+    getSelectedLevel() {
+      return this.config.LEVELS.find((l) => l.id === this.state.selectedLevelId)
+        || this.config.LEVELS[0];
+    }
+
+    setMenuView(view) {
+      if (this.state.mode !== SC.GAME_MODES.MENU) return;
+      this.state.menuView = view;
+      this._emitHud();
+    }
+
+    selectLevel(levelId) {
+      const exists = this.config.LEVELS.some((l) => l.id === levelId);
+      if (!exists) return;
+      this.state.selectedLevelId = levelId;
+      this._emitHud();
+    }
+
     startGame() {
-      this.state = SC.createInitialState(this.config);
+      const selectedLevelId = this.state.selectedLevelId;
+      this.state = SC.createInitialState(this.config, selectedLevelId);
       this.state.mode = SC.GAME_MODES.PLAYING;
       this._trailAccum = 0;
       this._emitHud();
@@ -79,7 +109,8 @@
     }
 
     returnToMenu() {
-      this.state = SC.createInitialState(this.config);
+      const selectedLevelId = this.state.selectedLevelId;
+      this.state = SC.createInitialState(this.config, selectedLevelId);
       this._emitHud();
     }
 
