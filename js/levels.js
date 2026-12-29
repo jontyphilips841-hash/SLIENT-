@@ -181,22 +181,23 @@
     return {
       id: "sector-03",
       theme: {
-        floorBase: "#0c141c",
-        floorAlt: "#101a24",
-        floorSeam: "rgba(110, 148, 178, 0.1)",
-        pathFill: "rgba(68, 98, 122, 0.2)",
+        floorBase: "#12151c",
+        floorAlt: "#161a23",
+        floorSeam: "rgba(164, 150, 128, 0.085)",
+        pathFill: "rgba(116, 100, 78, 0.16)",
         pathEdge: "rgba(240, 140, 85, 0.26)",
-        wallTop: "#202b36",
-        wallFace: "#141c24",
-        wallEdge: "rgba(160, 188, 210, 0.2)",
+        wallTop: "#272b34",
+        wallFace: "#171a22",
+        wallEdge: "rgba(196, 180, 158, 0.2)",
         accent: "#f08c55"
       },
       zones: [
-        tileRect(15.6, 0.2, 3.2, 2.4, { label: "DOCK GATE", tint: "rgba(76, 212, 192, 0.055)" }),
-        tileRect(9.0, 3.6, 3.2, 2.8, { label: "VAULT BAY", tint: "rgba(240, 140, 85, 0.05)" })
+        tileRect(0.3, 6.8, 2.6, 2.8, { label: "LOADING BAY", tint: "rgba(76, 212, 192, 0.045)" }),
+        tileRect(4.4, 2.2, 8.8, 5.6, { label: "CRATE YARD", tint: "rgba(240, 140, 85, 0.045)" }),
+        tileRect(15.6, 0.3, 3.1, 2.4, { label: "DISPATCH", tint: "rgba(76, 212, 192, 0.055)" })
       ],
       paths: [
-        tileRect(1.0, 8.1, 14.0, 0.8),
+        tileRect(1.0, 8.1, 14.2, 0.8),
         tileRect(1.0, 1.2, 0.8, 7.7),
         tileRect(1.0, 1.2, 16.8, 0.8),
         tileRect(6.9, 1.2, 0.8, 7.7),
@@ -204,39 +205,45 @@
         tileRect(12.3, 1.2, 0.8, 7.7)
       ],
       shadows: [
-        tileRect(0, 3.5, 1.0, 3.2),
-        tileRect(2.8, 2.4, 3.2, 1.2),
+        tileRect(0.1, 3.4, 1.0, 3.2),
+        tileRect(2.6, 2.5, 3.2, 1.2),
         tileRect(13.4, 3.2, 2.4, 2.6),
-        tileRect(16.0, 7.0, 3.0, 3.0)
+        tileRect(16.0, 7.0, 2.8, 2.8)
       ],
       walls: [
-        // Concrete dock bulkheads
         tileRect(4.2, 0.0, 0.5, 2.2),
-        tileRect(8.4, 2.6, 0.5, 1.6),
-        tileRect(8.4, 5.8, 0.5, 1.6),
-        tileRect(11.4, 2.6, 0.5, 1.6),
-        tileRect(11.4, 5.8, 0.5, 1.6),
+        tileRect(8.4, 2.5, 0.5, 1.7),
+        tileRect(8.4, 5.8, 0.5, 1.7),
+        tileRect(11.4, 2.5, 0.5, 1.7),
+        tileRect(11.4, 5.8, 0.5, 1.7),
         tileRect(15.4, 3.0, 0.5, 3.4)
       ],
       obstacles: [
-        tileRect(2.4, 2.7, 2.8, 1.1, { kind: "container", tint: "#234048" }),
-        tileRect(2.4, 5.4, 2.8, 1.1, { kind: "container", tint: "#4a3029" }),
-        tileRect(5.2, 6.8, 0.9, 0.8, { kind: "crate" }),
-        tileRect(13.5, 2.8, 1.1, 2.4, { kind: "container", tint: "#2c3645" }),
-        tileRect(16.5, 4.1, 2.0, 1.1, { kind: "container", tint: "#4a3029" }),
-        tileRect(16.6, 6.8, 1.6, 1.1, { kind: "container", tint: "#234048" })
+        // Warehouse crates & barriers creating winding aisles
+        tileRect(2.4, 2.7, 2.4, 1.0, { kind: "container", tint: "#2c3d47" }),
+        tileRect(2.4, 5.4, 2.4, 1.0, { kind: "container", tint: "#4a3228" }),
+        tileRect(5.2, 2.7, 0.9, 0.8, { kind: "crate" }),
+        tileRect(5.2, 6.5, 0.9, 0.8, { kind: "crate" }),
+        tileRect(9.2, 2.8, 1.1, 0.7, { kind: "barrier" }),
+        tileRect(9.2, 6.5, 1.1, 0.7, { kind: "barrier" }),
+        tileRect(13.5, 2.8, 1.0, 2.0, { kind: "container", tint: "#323c4a" }),
+        tileRect(13.5, 5.8, 0.9, 0.8, { kind: "crate" }),
+        tileRect(16.5, 4.1, 1.8, 1.0, { kind: "barrier" }),
+        tileRect(16.6, 6.7, 1.5, 1.0, { kind: "crate" })
       ],
       spawn: tilePoint(1.4, 8.5),
       deliveries: [
-        Object.assign(tilePoint(5.6, 1.6), { id: "D1", label: "CRATE BAY" }),
-        Object.assign(tilePoint(10.2, 5.0), { id: "D2", label: "VAULT CORE" }),
-        Object.assign(tilePoint(14.3, 8.5), { id: "D3", label: "PIER DROP" })
+        Object.assign(tilePoint(5.6, 1.6), { id: "D1", label: "PALLET A" }),
+        Object.assign(tilePoint(10.2, 5.0), { id: "D2", label: "CRATE B" }),
+        Object.assign(tilePoint(14.3, 8.5), { id: "D3", label: "DOCK C" })
       ],
       sensors: [
-        Object.assign(tilePoint(1.4, 4.6), { id: "S1", radius: 72, label: "MIC" }),
-        Object.assign(tilePoint(7.2, 8.2), { id: "S2", radius: 78, label: "MIC" }),
-        Object.assign(tilePoint(12.6, 2.0), { id: "S3", radius: 76, label: "MIC" }),
-        Object.assign(tilePoint(12.8, 6.4), { id: "S4", radius: 68, label: "MIC" })
+        Object.assign(tilePoint(1.4, 4.6), { id: "S1", radius: 68, label: "MIC" }),
+        Object.assign(tilePoint(3.4, 1.6), { id: "S2", radius: 62, label: "MIC" }),
+        Object.assign(tilePoint(7.2, 8.2), { id: "S3", radius: 70, label: "MIC" }),
+        Object.assign(tilePoint(7.3, 4.8), { id: "S4", radius: 64, label: "MIC" }),
+        Object.assign(tilePoint(12.6, 2.0), { id: "S5", radius: 68, label: "MIC" }),
+        Object.assign(tilePoint(12.8, 6.4), { id: "S6", radius: 62, label: "MIC" })
       ],
       extraction: tilePoint(17.5, 1.6)
     };
