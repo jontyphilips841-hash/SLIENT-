@@ -9,7 +9,7 @@
 
   SC.CONFIG = Object.freeze({
     TITLE: "Silent Courier",
-    PHASE: 3,
+    PHASE: 4,
 
     // Logical canvas resolution (scaled cleanly to device pixel ratio)
     CANVAS: Object.freeze({
@@ -41,11 +41,15 @@
       SCANLINE: "rgba(255, 255, 255, 0.018)"
     }),
 
-    // Placeholder courier settings used to verify the loop & input in Phase 1
+    // Silent Courier player movement & stealth tuning
     PLAYER: Object.freeze({
       RADIUS: 14,
-      WALK_SPEED: 220,
-      SNEAK_SPEED: 115
+      WALK_SPEED: 225,
+      SNEAK_SPEED: 118,
+      ACCEL: 15,
+      DECEL: 14,
+      TURN_SPEED: 16,
+      MAX_FOOTSTEPS: 12
     }),
 
     // Sector catalog displayed in Level Selection (ready for Phase 3+ layouts)

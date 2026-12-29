@@ -34,17 +34,7 @@
       fps: 0,
 
       // Courier spawned at the active sector's entry pad
-      courier: {
-        x: layout.spawn.x,
-        y: layout.spawn.y,
-        vx: 0,
-        vy: 0,
-        facing: 0,
-        radius: config.PLAYER.RADIUS,
-        sneaking: false,
-        moving: false,
-        trail: []
-      },
+      courier: SC.Player.createPlayer(layout.spawn, config),
 
       // Loaded single-screen environment data
       world: {

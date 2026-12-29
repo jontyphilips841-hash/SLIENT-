@@ -128,8 +128,13 @@
           "Press <strong>P</strong>, <strong>Esc</strong>, or <strong>Enter</strong> to resume.";
         footerCoords.textContent = `POS: ${Math.round(state.courier.x)}, ${Math.round(state.courier.y)}`;
       } else {
+        const posture = state.courier.inShadow
+          ? "IN SHADOW"
+          : state.courier.sneaking
+            ? "SNEAKING"
+            : "MOVING";
         footerHint.innerHTML =
-          "Hold <strong>Shift</strong> to sneak &middot; Press <strong>P</strong> / <strong>Esc</strong> to pause.";
+          `<strong>WASD/Arrows</strong> Move &middot; <strong>Shift</strong> Sneak &middot; <strong>P/Esc</strong> Pause &middot; <strong>${posture}</strong>`;
         footerCoords.textContent = `POS: ${Math.round(state.courier.x)}, ${Math.round(state.courier.y)}`;
       }
     };

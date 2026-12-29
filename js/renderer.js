@@ -55,8 +55,8 @@
         this._drawMenuDim(ctx, state.ambientTime);
         this._drawMenuWatermark(ctx, state);
       } else {
-        this._drawTrail(ctx, state.courier);
-        this._drawCourier(ctx, state.courier, state.ambientTime);
+        SC.Player.drawFootsteps(ctx, state.courier);
+        SC.Player.drawPlayer(ctx, state.courier, state.ambientTime, this.config);
         this._drawHudStrip(ctx, state, layout);
       }
 
@@ -453,78 +453,17 @@
       ctx.restore();
     }
 
-    _drawTrail(ctx, courier) {
-      const trail = courier.trail;
-      if (trail.length < 2) return;
-
-      ctx.save();
-      for (let i = 0; i < trail.length; i++) {
-        const pt = trail[i];
-        const ratio = (i + 1) / trail.length;
-        ctx.fillStyle = pt.sneaking
-          ? `rgba(76, 212, 192, ${(ratio * 0.24).toFixed(3)})`
-          : `rgba(245, 185, 66, ${(ratio * 0.22).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, courier.radius * (0.25 + ratio * 0.25), 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    _drawCourier(ctx, courier, time) {
-      const { COLORS } = this.config;
-      const bodyColor = courier.sneaking ? COLORS.COURIER_SNEAK : COLORS.COURIER_FILL;
-      const ringColor = courier.sneaking ? COLORS.COURIER_SNEAK_RING : COLORS.COURIER_RING;
-
-      const ringBase = courier.sneaking ? 24 : 36;
-      const ringPulse = courier.moving ? Math.sin(time * 8) * 3 : Math.sin(time * 2.5) * 1.5;
-
-      ctx.save();
-      ctx.translate(courier.x, courier.y);
-
-      ctx.strokeStyle = ringColor;
-      ctx.lineWidth = courier.sneaking ? 1 : 1.5;
-      ctx.setLineDash(courier.sneaking ? [4, 4] : []);
-      ctx.beginPath();
-      ctx.arc(0, 0, ringBase + ringPulse, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.shadowColor = bodyColor;
-      ctx.shadowBlur = 12;
-      ctx.fillStyle = bodyColor;
-      ctx.beginPath();
-      ctx.arc(0, 0, courier.radius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      ctx.fillStyle = "#0b111a";
-      ctx.beginPath();
-      ctx.arc(0, 0, courier.radius * 0.46, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.rotate(courier.facing);
-      ctx.fillStyle = bodyColor;
-      ctx.beginPath();
-      ctx.moveTo(courier.radius + 7, 0);
-      ctx.lineTo(courier.radius - 1, -5);
-      ctx.lineTo(courier.radius - 1, 5);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.restore();
-    }
-
     _drawHudStrip(ctx, state, layout) {
       const level = this.config.LEVELS.find((l) => l.id === state.selectedLevelId)
         || this.config.LEVELS[0];
       const posture = state.courier.sneaking ? "SNEAK" : "WALK";
+      const cover = state.courier.inShadow ? " · SHADOW" : "";
 
       ctx.save();
       ctx.font = '11px "Cascadia Code", Consolas, monospace';
       ctx.fillStyle = this.config.COLORS.TEXT_DIM;
       ctx.textBaseline = "middle";
-      ctx.fillText(`${level.code} · ${level.name.toUpperCase()} // ${posture}`, 26, 15);
+      ctx.fillText(`${level.code} · ${level.name.toUpperCase()} // ${posture}${cover}`, 26, 15);
 
       ctx.textAlign = "right";
       ctx.fillText(`DROPS: ${layout.deliveries.length}  ·  EXIT: EX  ·  FRAME ${state.frameCount}`, this.width - 26, 15);
