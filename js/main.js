@@ -33,6 +33,8 @@
     const levelsBackBtn = document.getElementById("levelsBackBtn");
     const deployBtn = document.getElementById("deployBtn");
     const resumeBtn = document.getElementById("resumeBtn");
+    const pauseRestartBtn = document.getElementById("pauseRestartBtn");
+    const restartBtn = document.getElementById("restartBtn");
     const menuBtn = document.getElementById("menuBtn");
     const pauseBtn = document.getElementById("pauseBtn");
     const muteBtn = document.getElementById("muteBtn");
@@ -117,6 +119,7 @@
       failedOverlay.classList.toggle("overlay--active", state.mode === FAILED);
 
       pauseBtn.hidden = state.mode === MENU || state.mode === COMPLETE || state.mode === FAILED;
+      restartBtn.hidden = state.mode !== PLAYING && state.mode !== PAUSED;
       pauseBtn.textContent = state.mode === PAUSED ? "Resume" : "Pause";
 
       statusDot.classList.toggle("is-active", state.mode === PLAYING);
@@ -191,7 +194,10 @@
 
       for (const [levelId, card] of levelCardButtons.entries()) {
         const isSelected = levelId === selectedLevel.id;
+        const unlocked = game.isLevelUnlocked(levelId);
         card.classList.toggle("is-selected", isSelected);
+        card.classList.toggle("is-locked", !unlocked);
+        card.disabled = !unlocked;
         card.setAttribute("aria-checked", String(isSelected));
       }
 
@@ -248,6 +254,8 @@
     deployBtn.addEventListener("click", () => game.startGame());
 
     resumeBtn.addEventListener("click", () => game.resumeGame());
+    pauseRestartBtn.addEventListener("click", () => game.startGame());
+    restartBtn.addEventListener("click", () => game.startGame());
     menuBtn.addEventListener("click", () => game.returnToMenu());
     pauseBtn.addEventListener("click", () => game.togglePause());
     muteBtn.addEventListener("click", () => {

@@ -14,6 +14,7 @@
       this.state = SC.createInitialState(config);
       this.renderer = new SC.Renderer(canvas, config);
       this.audio = SC.AudioManager ? new SC.AudioManager() : null;
+      this.unlockedCount = this._loadUnlockedCount();
       this._warnTick = 0;
       this.input = new SC.InputManager({
         onEscape: () => {
@@ -82,9 +83,38 @@
       this._emitHud();
     }
 
+    _loadUnlockedCount() {
+      try {
+        const raw = window.localStorage && window.localStorage.getItem("silent_courier_unlocked");
+        const parsed = parseInt(raw, 10);
+        if (parsed >= 1 && parsed <= this.config.LEVELS.length) return parsed;
+      } catch (e) {}
+      return 1;
+    }
+
+    _saveUnlockedCount() {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem("silent_courier_unlocked", String(this.unlockedCount));
+        }
+      } catch (e) {}
+    }
+
+    isLevelUnlocked(levelId) {
+      const idx = this.config.LEVELS.findIndex((l) => l.id === levelId);
+      return idx >= 0 && idx < this.unlockedCount;
+    }
+
+    unlockNextLevel() {
+      const idx = this.config.LEVELS.findIndex((l) => l.id === this.state.selectedLevelId);
+      if (idx >= 0 && idx + 2 > this.unlockedCount && idx + 1 < this.config.LEVELS.length) {
+        this.unlockedCount = idx + 2;
+        this._saveUnlockedCount();
+      }
+    }
+
     selectLevel(levelId) {
-      const exists = this.config.LEVELS.some((l) => l.id === levelId);
-      if (!exists) return;
+      if (!this.isLevelUnlocked(levelId)) return;
       this.state.selectedLevelId = levelId;
       // Swap live preview layout when selecting sectors from the menu
       if (this.state.mode === SC.GAME_MODES.MENU) {
@@ -212,6 +242,7 @@
         }
         if (pickupResult.reachedExit) {
           this.state.mode = SC.GAME_MODES.COMPLETE;
+          this.unlockNextLevel();
           if (this.audio) this.audio.playDelivery();
           this._emitHud();
         }
