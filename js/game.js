@@ -13,6 +13,8 @@
       this.onHudUpdate = onHudUpdate || function () {};
       this.state = SC.createInitialState(config);
       this.renderer = new SC.Renderer(canvas, config);
+      this.audio = SC.AudioManager ? new SC.AudioManager() : null;
+      this._warnTick = 0;
       this.input = new SC.InputManager({
         onEscape: () => {
           if (this.state.mode === SC.GAME_MODES.MENU) {
@@ -108,6 +110,7 @@
       const selectedLevelId = this.state.selectedLevelId;
       this.state = SC.createInitialState(this.config, selectedLevelId);
       this.state.mode = SC.GAME_MODES.PLAYING;
+      if (this.audio) this.audio.startMusic();
       this._emitHud();
     }
 
@@ -178,21 +181,38 @@
         this._updateCourier(dt);
         SC.Sensors.updateSensors(this.state, dt);
 
+        // Subtle warning beep while sensor alert rises
+        if (this.audio && !this.state.alertActive && this.state.maxAlertLevel > 0.28) {
+          this._warnTick -= dt;
+          if (this._warnTick <= 0) {
+            this._warnTick = 0.42;
+            this.audio.playWarning();
+          }
+        } else {
+          this._warnTick = 0;
+        }
+
         // Lose condition: if any sound sensor detects the player, fail the mission
         if (this.state.alertActive) {
           const tripped = (this.state.world.sensors || []).find((s) => s.triggered);
           this.state.failedSensorId = tripped ? tripped.id : "";
           this.state.mode = SC.GAME_MODES.FAILED;
+          if (this.audio) this.audio.playAlert();
           this._emitHud();
           return;
         }
 
         const pickupResult = SC.Items.updatePickups(this.state, dt);
         if (pickupResult.pickedUp) {
+          if (this.audio) this.audio.playPickup();
           this._emitHud();
+        }
+        if (pickupResult.lockedWarning && this.audio) {
+          this.audio.playLocked();
         }
         if (pickupResult.reachedExit) {
           this.state.mode = SC.GAME_MODES.COMPLETE;
+          if (this.audio) this.audio.playDelivery();
           this._emitHud();
         }
 

@@ -23,6 +23,7 @@
           <span class="hud-chip hud-chip--progress" id="hudProgress">0%</span>
           <span class="hud-chip" id="hudState">STATE: MENU</span>
           <span class="hud-chip" id="hudTime">00:00</span>
+          <button class="hud-btn" id="muteBtn" type="button" aria-label="Toggle sound">SFX: ON</button>
           <button class="hud-btn" id="pauseBtn" type="button" hidden>Pause</button>
         </div>
       </header>
@@ -213,6 +214,7 @@
 
   <!-- Ordered scripts so the game works both over HTTP and directly via file:// -->
   <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
   <script src="js/collision.js"></script>
   <script src="js/levels.js"></script>
   <script src="js/player.js"></script>

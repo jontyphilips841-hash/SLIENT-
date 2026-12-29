@@ -35,6 +35,7 @@
     const resumeBtn = document.getElementById("resumeBtn");
     const menuBtn = document.getElementById("menuBtn");
     const pauseBtn = document.getElementById("pauseBtn");
+    const muteBtn = document.getElementById("muteBtn");
     const nextLevelBtn = document.getElementById("nextLevelBtn");
     const replayBtn = document.getElementById("replayBtn");
     const completeMenuBtn = document.getElementById("completeMenuBtn");
@@ -249,6 +250,12 @@
     resumeBtn.addEventListener("click", () => game.resumeGame());
     menuBtn.addEventListener("click", () => game.returnToMenu());
     pauseBtn.addEventListener("click", () => game.togglePause());
+    muteBtn.addEventListener("click", () => {
+      if (!game.audio) return;
+      game.audio.unlock();
+      const isMuted = game.audio.toggleMute();
+      muteBtn.textContent = isMuted ? "SFX: OFF" : "SFX: ON";
+    });
     nextLevelBtn.addEventListener("click", () => game.startNextLevel());
     replayBtn.addEventListener("click", () => game.startGame());
     completeMenuBtn.addEventListener("click", () => game.returnToMenu());
