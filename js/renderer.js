@@ -21,8 +21,12 @@
 
     resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      this.canvas.width = Math.round(this.width * dpr);
-      this.canvas.height = Math.round(this.height * dpr);
+      const nextW = Math.round(this.width * dpr);
+      const nextH = Math.round(this.height * dpr);
+      if (this.canvas.width !== nextW || this.canvas.height !== nextH) {
+        this.canvas.width = nextW;
+        this.canvas.height = nextH;
+      }
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
